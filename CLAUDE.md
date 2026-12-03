@@ -41,7 +41,7 @@ src/
     galleria.json           ★ elenco foto della galleria (file + alt + didascalia)
   content/eventi/*.md       ★ eventi e news (content collection, schema in src/content.config.ts)
   assets/
-    brand/logo.svg          ★ logo (file UNICO: icona + scritta)
+    brand/logo.webp         ★ logo ufficiale (stemma con conchiglia e guantoni, sfondo trasparente)
     foto/                   foto di discipline, chi siamo, eventi (ottimizzate da astro:assets → AVIF/WebP)
     foto/galleria/          foto della galleria
   styles/tokens.css         design token (colori, font, spazi, movimento)
@@ -108,10 +108,11 @@ Le foto vengono mostrate con un filtro **duotone blu notte → oro** (classe `.d
 coerente con la palette. Aggiornare `CREDITS.md` con autore e fonte.
 
 ### Sostituire il logo
-Rimpiazzare `src/assets/brand/logo.svg` mantenendo: icona nel quadrato 0–100 (`<g class="sf-icona">`), scritta a
-destra (`<g class="sf-scritta">`, colore `currentColor`). Poi `npm run brand` per favicon e `og.png`.
-Le classi `sf-contorno`, `sf-costole` (con `pathLength="1"`), `sf-facce`, `sf-guanto-sx`, `sf-guanto-dx` animano la hero: se mancano il
-logo si vede comunque, solo senza animazione di disegno.
+Il logo è un'immagine raster con sfondo trasparente: `src/assets/brand/logo.webp` (file UNICO, usato da header, footer,
+hero, home e iscrizioni tramite `src/components/Logo.astro`, ottimizzato in AVIF/WebP). Per cambiarlo sovrascrivere il
+file con lo stesso nome (PNG o WebP trasparente, lato ≥ 1200 px; se è PNG aggiornare l'import in `Logo.astro` e
+`Hero.astro`), poi `npm run brand` per rigenerare favicon, icone e `og.png`.
+Nella hero il logo entra "a colpo" e viene attraversato da un riflesso di luce mascherato sulla sua sagoma.
 
 ### Discipline e corsi
 `src/data/discipline.ts`. Due discipline (`boxe`, `muay-thai`), ciascuna con i corsi `principianti` e `avanzati`

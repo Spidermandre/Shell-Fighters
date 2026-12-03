@@ -22,7 +22,7 @@ const indirizzo = `${SITE.palestra.via}, ${SITE.palestra.cap} ${SITE.palestra.ci
     <div class="contenitore iscr__griglia">
       <aside class="iscr__info" aria-labelledby="t-riservato">
         <div class="riservato">
-          <span class="riservato__bollo" aria-hidden="true"><Logo variante="icona" /></span>
+          <span class="riservato__bollo"><Logo widths={[96, 192]} sizes="5rem" /></span>
           <h2 id="t-riservato" class="riservato__titolo">Riservato ai contradaioli del Nicchio</h2>
           <p>Shell Fighters è una società sportiva chiusa: possono iscriversi solo i contradaioli del Nicchio, dai {SITE.etaMinima} anni in su. Non ci sono corsi per bambini.</p>
           <p>Dopo la richiesta <strong>ti ricontattiamo noi</strong> per conoscerci, verificare l’appartenenza alla Contrada e darti informazioni su quote, orari e attrezzatura.</p>
@@ -106,15 +106,8 @@ const indirizzo = `${SITE.palestra.via}, ${SITE.palestra.cap} ${SITE.palestra.ci
     position: absolute;
     top: calc(-1 * var(--s-5));
     right: var(--s-5);
-    display: grid;
-    place-items: center;
-    width: 3.5rem;
-    height: 3.5rem;
-    padding: 0.55rem;
-    border-radius: 50%;
-    background: var(--blu-abisso);
-    border: 2px solid var(--oro);
-    box-shadow: 0 8px 20px rgb(0 0 0 / 0.3);
+    width: 5rem;
+    filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.35));
   }
   .riservato__titolo {
     font-size: var(--t-xl);

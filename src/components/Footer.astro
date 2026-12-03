@@ -15,7 +15,7 @@ const social = [
   <div class="contenitore">
     <div class="piede__alto">
       <div class="piede__marchio">
-        <Logo />
+        <Logo etichetta={SITE.nome} widths={[208, 416]} sizes="13rem" />
         <p class="piede__motto">{SITE.motto}</p>
       </div>
       <nav aria-label="Pie' di pagina" class="piede__nav">
@@ -78,9 +78,8 @@ const social = [
     }
   }
   .piede__marchio :global(.logo) {
-    width: min(100%, 17rem);
+    width: 13rem;
     height: auto;
-    color: var(--avorio);
   }
   .piede__motto {
     margin-top: var(--s-4);

@@ -1,23 +1,33 @@
 ---
 /**
- * Logo da src/assets/brand/logo.svg (file unico, facile da sostituire).
- * variante="orizzontale": conchiglia + scritta; variante="icona": solo conchiglia.
+ * Logo ufficiale di Shell Fighters (badge), da src/assets/brand/logo.webp.
+ * Per sostituirlo basta sovrascrivere quel file (PNG o WebP con sfondo trasparente)
+ * e lanciare `npm run brand` per rigenerare favicon e immagine di condivisione.
  */
-import sorgente from '../assets/brand/logo.svg?raw';
+import { Picture } from 'astro:assets';
+import logo from '../assets/brand/logo.webp';
 
 interface Props {
-  variante?: 'orizzontale' | 'icona';
   class?: string;
-  /** Se presente il logo è annunciato ai lettori di schermo con questo testo, altrimenti è decorativo. */
+  /** Testo alternativo. Se assente il logo è decorativo (alt vuoto). */
   etichetta?: string;
+  /** Larghezze da generare, in px. */
+  widths?: number[];
+  /** Attributo sizes: quanto è largo il logo nella pagina. */
+  sizes?: string;
+  /** true per il logo "importante" in alto nella pagina (caricato subito). */
+  priorita?: boolean;
 }
-const { variante = 'orizzontale', class: classe = '', etichetta } = Astro.props;
-
-let svg = sorgente.replace(/<!--[\s\S]*?-->/g, '').trim();
-if (variante === 'icona') {
-  svg = svg.replace(/viewBox="[^"]*"/, 'viewBox="0 0 100 100"').replace(/<g class="sf-scritta"[\s\S]*?<\/g>/, '');
-}
-const attr = etichetta ? `role="img" aria-label="${etichetta}"` : 'aria-hidden="true" focusable="false"';
-svg = svg.replace('<svg ', `<svg class="logo logo--${variante} ${classe}" ${attr} `);
+const { class: classe = '', etichetta, widths = [96, 192], sizes = '96px', priorita = false } = Astro.props;
 ---
-<Fragment set:html={svg} />
+<Picture
+  src={logo}
+  alt={etichetta ?? ''}
+  widths={widths}
+  sizes={sizes}
+  formats={['avif', 'webp']}
+  class={`logo ${classe}`}
+  loading={priorita ? 'eager' : 'lazy'}
+  fetchpriority={priorita ? 'high' : undefined}
+  decoding="async"
+/>

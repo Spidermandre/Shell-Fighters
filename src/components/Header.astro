@@ -10,8 +10,7 @@ const attivo = (href: string) => corrente.startsWith(url(href));
 <header class="testata" data-testata>
   <div class="testata__barra contenitore">
     <a class="testata__logo" href={url('/')}>
-      <Logo etichetta={`${SITE.nome} – Home`} class="logo-pieno" />
-      <Logo variante="icona" class="logo-mini" />
+      <Logo etichetta={`${SITE.nome} – Home`} widths={[96, 160, 240]} sizes="(min-width: 64em) 6rem, 5rem" priorita />
     </a>
 
     <nav class="nav" aria-label="Principale">
@@ -92,14 +91,22 @@ const attivo = (href: string) => corrente.startsWith(url(href));
   }
   .testata__logo {
     display: block;
+    align-self: start;
     margin-right: auto;
-    color: var(--avorio);
+    padding-top: 0.4rem;
     position: relative;
     z-index: 2;
   }
+  /* il badge "pende" sotto la barra, come nei siti delle squadre; si rimpicciolisce scorrendo */
   .testata__logo :global(.logo) {
-    height: 2.6rem;
-    width: auto;
+    width: 5rem;
+    height: auto;
+    filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
+    transition: width 0.35s var(--ease-colpo);
+  }
+  .scorsa .testata__logo :global(.logo),
+  .menu-aperto .testata__logo :global(.logo) {
+    width: 3.9rem;
   }
   .testata__cta {
     min-height: 2.6rem;
@@ -235,22 +242,11 @@ const attivo = (href: string) => corrente.startsWith(url(href));
       transform: scaleX(1);
     }
     .testata__logo :global(.logo) {
-      height: 3rem;
+      width: 6rem;
+    }
+    .scorsa .testata__logo :global(.logo) {
+      width: 4.6rem;
     }
   }
-  .testata__logo :global(.logo-mini) {
-    display: none;
-  }
-  @media (max-width: 23.5em) {
-    .testata__logo :global(.logo-pieno) {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-    }
-    .testata__logo :global(.logo-mini) {
-      display: block;
-    }
-  }
+
 </style>

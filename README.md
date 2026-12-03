@@ -49,7 +49,7 @@ Da fare **una volta sola** sul repository GitHub: *Settings → Pages → Build 
 
 | Comando | A cosa serve |
 |---|---|
-| `npm run brand` | Rigenera favicon, icone e immagine Open Graph (`public/og.png`) da `src/assets/brand/logo.svg` |
+| `npm run brand` | Rigenera favicon, icone e immagine Open Graph (`public/og.png`) da `src/assets/brand/logo.webp` |
 | `npm run placeholder` | Rigenera le immagini segnaposto mancanti (`-- --forza` per sovrascriverle tutte) |
 
 Entrambi richiedono Playwright con Chromium (`npx playwright install chromium`). Non servono per la build.
@@ -71,7 +71,6 @@ Tutti i segnaposto sono marcati con `TODO`: per trovarli cerca `TODO` nel proget
 | Foto vere (discipline, chi siamo, eventi) | `src/assets/foto/` + testi `alt` in `src/data/discipline.ts` e negli articoli |
 | Foto della galleria | `src/assets/foto/galleria/` + `src/data/galleria.json` |
 | 3 articoli di esempio | `src/content/eventi/*.md` (sostituire o cancellare) |
-| Logo definitivo | `src/assets/brand/logo.svg`, poi `npm run brand` |
 | Informativa privacy (da far verificare) | `src/pages/privacy.astro` |
 | Crediti delle foto | `CREDITS.md` |
 

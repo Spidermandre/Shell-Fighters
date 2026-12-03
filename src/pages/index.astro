@@ -52,7 +52,7 @@ const eventi = (await getCollection('eventi', ({ data }) => !data.bozza))
         <blockquote class="chi__citazione citazione">
           <p>“Il Nicchio nel cuore, il sudore in palestra”</p>
         </blockquote>
-        <div class="chi__sigillo" aria-hidden="true"><Logo variante="icona" /></div>
+        <div class="chi__sigillo"><Logo widths={[96, 192]} sizes="5.5rem" /></div>
       </figure>
     </div>
   </section>
@@ -217,8 +217,8 @@ const eventi = (await getCollection('eventi', ({ data }) => !data.bozza))
     position: absolute;
     top: var(--s-4);
     right: var(--s-4);
-    width: 3.5rem;
-    opacity: 0.95;
+    width: 5.5rem;
+    filter: drop-shadow(0 8px 16px rgb(0 0 0 / 0.5));
   }
 
   /* ROUND 02 */

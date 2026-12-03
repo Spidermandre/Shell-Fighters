@@ -24,8 +24,8 @@ consenso alla pubblicazione.
 
 ## Logo
 
-Logo provvisorio originale (conchiglia stilizzata sfaccettata), creato per questo sito. **Non** riproduce lo stemma della
-Nobile Contrada del Nicchio.
+Logo ufficiale di Shell Fighters, fornito dall'associazione (`src/assets/brand/logo.webp`). Favicon, icone e `og.png`
+ne sono derivati con `npm run brand`. **Non** riproduce lo stemma della Nobile Contrada del Nicchio.
 
 ## Mappa
 

@@ -1,8 +1,13 @@
 ---
+import { getImage } from 'astro:assets';
 import Logo from './Logo.astro';
 import Icona from './Icona.astro';
+import logo from '../assets/brand/logo.webp';
 import { SITE } from '../config/site';
 import { url } from '../lib/url';
+
+// Versione leggera del logo usata come maschera per il riflesso di luce
+const maschera = await getImage({ src: logo, width: 480, format: 'webp' });
 ---
 <section class="hero" aria-labelledby="hero-titolo">
   <div class="hero__fondo" aria-hidden="true">
@@ -11,8 +16,9 @@ import { url } from '../lib/url';
   </div>
 
   <div class="contenitore hero__griglia">
-    <div class="hero__conchiglia" aria-hidden="true">
-      <Logo variante="icona" />
+    <div class="hero__stemma" style={`--maschera: url(${maschera.src})`}>
+      <Logo widths={[320, 480, 720, 960]} sizes="(min-width: 60em) 31rem, 72vw" priorita />
+      <span class="hero__riflesso" aria-hidden="true"></span>
     </div>
 
     <div class="hero__testo">
@@ -101,95 +107,55 @@ import { url } from '../lib/url';
       grid-template-columns: 1.25fr 1fr;
       align-items: center;
     }
-    .hero__conchiglia {
+    .hero__stemma {
       order: 2;
     }
   }
 
-  /* — Conchiglia che si disegna — */
-  .hero__conchiglia {
+  /* — Stemma: entra "a colpo", poi un riflesso di luce lo attraversa — */
+  .hero__stemma {
+    position: relative;
     justify-self: center;
-    width: clamp(9rem, 42vw, 30rem);
-    filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.5));
+    width: clamp(13rem, 72vw, 31rem);
+    animation: stemma 1s 0.15s var(--ease-colpo) both;
   }
-  @media (min-width: 60em) {
-    .hero__conchiglia {
-      width: min(100%, 30rem);
-    }
-  }
-  .hero__conchiglia :global(svg) {
+  .hero__stemma :global(.logo) {
     width: 100%;
     height: auto;
-    overflow: visible;
+    filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.55));
   }
-  .hero__conchiglia :global(.sf-contorno),
-  .hero__conchiglia :global(.sf-costole) {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: disegna 1.7s 0.2s var(--ease-morbido) forwards;
+  .hero__riflesso {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.55) 50%, transparent 62%) no-repeat;
+    background-size: 250% 100%;
+    background-position: 130% 0;
+    -webkit-mask: var(--maschera) center / contain no-repeat;
+    mask: var(--maschera) center / contain no-repeat;
+    mix-blend-mode: soft-light;
+    animation: riflesso 1.4s 1.1s var(--ease-morbido) both;
   }
-  .hero__conchiglia :global(.sf-costole) {
-    animation-delay: 0.9s;
-    animation-duration: 1.1s;
-  }
-  .hero__conchiglia :global(.sf-facce path) {
-    opacity: 0;
-    transform-origin: 50px 90px;
-    transform: scale(0.6);
-    animation: apri 0.8s var(--ease-colpo) forwards;
-  }
-  .hero__conchiglia :global(.sf-facce path:nth-child(1)) { animation-delay: 1.5s; }
-  .hero__conchiglia :global(.sf-facce path:nth-child(2)) { animation-delay: 1.58s; }
-  .hero__conchiglia :global(.sf-facce path:nth-child(3)) { animation-delay: 1.66s; }
-  .hero__conchiglia :global(.sf-facce path:nth-child(4)) { animation-delay: 1.74s; }
-  .hero__conchiglia :global(.sf-facce path:nth-child(5)) { animation-delay: 1.82s; }
-  .hero__conchiglia :global(.sf-facce path:nth-child(6)) { animation-delay: 1.9s; }
-  /* i due guantoni entrano dai lati e si toccano: il saluto prima del round */
-  .hero__conchiglia :global(.sf-guanto-sx),
-  .hero__conchiglia :global(.sf-guanto-dx) {
-    opacity: 0;
-    animation: guanto-sx 0.7s 2.1s var(--ease-colpo) forwards;
-  }
-  .hero__conchiglia :global(.sf-guanto-dx) {
-    animation-name: guanto-dx;
-  }
-  @keyframes disegna {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  @keyframes apri {
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes guanto-sx {
+  @keyframes stemma {
     0% {
       opacity: 0;
-      transform: translateX(-34px);
+      transform: scale(1.35) rotate(-4deg);
     }
-    65% {
+    55% {
       opacity: 1;
-      transform: translateX(1.5px);
+      transform: scale(0.96) rotate(1deg);
     }
     100% {
       opacity: 1;
       transform: none;
     }
   }
-  @keyframes guanto-dx {
-    0% {
-      opacity: 0;
-      transform: translateX(34px);
+  @keyframes riflesso {
+    from {
+      background-position: 130% 0;
     }
-    65% {
-      opacity: 1;
-      transform: translateX(-1.5px);
-    }
-    100% {
-      opacity: 1;
-      transform: none;
+    to {
+      background-position: -30% 0;
     }
   }
 
@@ -306,15 +272,8 @@ import { url } from '../lib/url';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__conchiglia :global(.sf-contorno),
-    .hero__conchiglia :global(.sf-costole) {
-      stroke-dashoffset: 0;
-    }
-    .hero__conchiglia :global(.sf-facce path),
-    .hero__conchiglia :global(.sf-guanto-sx),
-    .hero__conchiglia :global(.sf-guanto-dx) {
-      opacity: 1;
-      transform: none;
+    .hero__riflesso {
+      display: none;
     }
   }
 </style>
