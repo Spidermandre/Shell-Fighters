@@ -1,0 +1,531 @@
+---
+import Icona from './Icona.astro';
+import { SITE } from '../config/site';
+import { DISCIPLINE } from '../data/discipline';
+import { url } from '../lib/url';
+
+const LIVELLI = [
+  { v: 'Principiante', d: 'Mai fatto o quasi' },
+  { v: 'Intermedio', d: 'Qualche anno di pratica' },
+  { v: 'Avanzato', d: 'Sparring e/o gare' },
+];
+---
+<form class="modulo" novalidate data-modulo data-numero={SITE.whatsapp} data-eta-min={SITE.etaMinima} aria-describedby="modulo-nota">
+  <div class="riepilogo" role="alert" tabindex="-1" hidden data-riepilogo>
+    <p class="riepilogo__titolo">Controlla questi campi:</p>
+    <ul data-riepilogo-lista></ul>
+  </div>
+
+  <p id="modulo-nota" class="modulo__nota">I campi con <span aria-hidden="true">*</span><span class="sr-only">asterisco</span> sono obbligatori.</p>
+
+  <div class="campo">
+    <label for="f-nome">Nome e cognome <span aria-hidden="true">*</span></label>
+    <input id="f-nome" name="nome" type="text" autocomplete="name" required aria-describedby="f-nome-err" maxlength="80" />
+    <p class="campo__errore" id="f-nome-err" data-errore></p>
+  </div>
+
+  <div class="modulo__coppia">
+    <div class="campo">
+      <label for="f-eta">Età <span aria-hidden="true">*</span></label>
+      <input id="f-eta" name="eta" type="number" inputmode="numeric" min={SITE.etaMinima} max="99" required aria-describedby="f-eta-aiuto f-eta-err" />
+      <p class="campo__aiuto" id="f-eta-aiuto">Minimo {SITE.etaMinima} anni.</p>
+      <p class="campo__errore" id="f-eta-err" data-errore></p>
+    </div>
+    <div class="campo">
+      <label for="f-tel">Telefono <span aria-hidden="true">*</span></label>
+      <input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="f-tel-aiuto f-tel-err" maxlength="20" />
+      <p class="campo__aiuto" id="f-tel-aiuto">Ti richiamiamo o scriviamo qui.</p>
+      <p class="campo__errore" id="f-tel-err" data-errore></p>
+    </div>
+  </div>
+
+  <fieldset class="campo scelte" id="f-disciplina">
+    <legend>Disciplina di interesse <span aria-hidden="true">*</span></legend>
+    <div class="scelte__griglia">
+      {DISCIPLINE.map((d) => (
+        <label class="scelta">
+          <input type="radio" name="disciplina" value={d.nome} data-slug={d.slug} required aria-describedby="f-disciplina-err" />
+          <span class="scelta__corpo">
+            <span class="scelta__num" aria-hidden="true">{d.numero}</span>
+            <span class="scelta__nome">{d.nome}</span>
+          </span>
+        </label>
+      ))}
+    </div>
+    <p class="campo__errore" id="f-disciplina-err" data-errore></p>
+  </fieldset>
+
+  <fieldset class="campo scelte" id="f-esperienza">
+    <legend>Esperienza <span aria-hidden="true">*</span></legend>
+    <div class="scelte__griglia scelte__griglia--3">
+      {LIVELLI.map((l) => (
+        <label class="scelta">
+          <input type="radio" name="esperienza" value={l.v} required aria-describedby="f-esperienza-err" />
+          <span class="scelta__corpo">
+            <span class="scelta__nome">{l.v}</span>
+            <span class="scelta__desc">{l.d}</span>
+          </span>
+        </label>
+      ))}
+    </div>
+    <p class="campo__errore" id="f-esperienza-err" data-errore></p>
+  </fieldset>
+
+  <div class="campo">
+    <label for="f-msg">Messaggio <span class="campo__facoltativo">(facoltativo)</span></label>
+    <textarea id="f-msg" name="messaggio" rows="4" maxlength="500" aria-describedby="f-msg-conta"></textarea>
+    <p class="campo__aiuto" id="f-msg-conta" data-conta>Massimo 500 caratteri.</p>
+  </div>
+
+  <div class="campo spunta">
+    <input id="f-nicchio" name="nicchio" type="checkbox" required aria-describedby="f-nicchio-err" />
+    <label for="f-nicchio">Sono contradaiolo/a del Nicchio <span aria-hidden="true">*</span></label>
+    <p class="campo__errore" id="f-nicchio-err" data-errore></p>
+  </div>
+
+  <div class="campo spunta">
+    <input id="f-privacy" name="privacy" type="checkbox" required aria-describedby="f-privacy-err" />
+    <label for="f-privacy">Ho letto l’<a href={url('/privacy/')} target="_blank" rel="noopener">informativa privacy<span class="sr-only"> (si apre in una nuova scheda)</span></a> <span aria-hidden="true">*</span></label>
+    <p class="campo__errore" id="f-privacy-err" data-errore></p>
+  </div>
+
+  <button class="btn btn--whatsapp modulo__invia" type="submit">
+    <Icona nome="whatsapp" /> Invia la richiesta su WhatsApp
+  </button>
+  <p class="modulo__info">
+    Si aprirà WhatsApp (app o WhatsApp Web) con il messaggio già scritto: controllalo e premi invia.
+    Il sito non salva né trasmette i tuoi dati.
+  </p>
+
+  <div class="esito" hidden tabindex="-1" data-esito>
+    <p class="esito__titolo">Ci siamo quasi!</p>
+    <p>Abbiamo aperto WhatsApp con la tua richiesta. <strong>Ricordati di premere invia</strong>: poi ti ricontattiamo noi.</p>
+    <p>WhatsApp non si è aperto? <a href="#" target="_blank" rel="noopener" data-esito-link>Apri il messaggio da qui</a>.</p>
+  </div>
+</form>
+
+<script>
+  import { linkIscrizione } from '../lib/whatsapp';
+
+  const form = document.querySelector<HTMLFormElement>('[data-modulo]')!;
+  const numero = form.dataset.numero!;
+  const etaMin = Number(form.dataset.etaMin);
+  const riepilogo = form.querySelector<HTMLElement>('[data-riepilogo]')!;
+  const lista = form.querySelector<HTMLUListElement>('[data-riepilogo-lista]')!;
+  const esito = form.querySelector<HTMLElement>('[data-esito]')!;
+  const esitoLink = form.querySelector<HTMLAnchorElement>('[data-esito-link]')!;
+  const el = form.elements as HTMLFormControlsCollection & Record<string, any>;
+  let tentato = false;
+
+  // Precompila la disciplina da ?disciplina=slug (link dalle pagine delle discipline)
+  const pre = new URLSearchParams(location.search).get('disciplina');
+  if (pre) form.querySelector<HTMLInputElement>(`input[data-slug="${CSS.escape(pre)}"]`)?.click();
+
+  type Regola = { id: string; focus: string; etichetta: string; verifica: () => string };
+  const regole: Regola[] = [
+    {
+      id: 'f-nome', focus: 'f-nome', etichetta: 'Nome e cognome',
+      verifica: () => {
+        const v = el.nome.value.trim();
+        if (!v) return 'Scrivi il tuo nome e cognome.';
+        if (v.split(/\s+/).length < 2 || v.length < 4) return 'Scrivi sia il nome sia il cognome.';
+        return '';
+      },
+    },
+    {
+      id: 'f-eta', focus: 'f-eta', etichetta: 'Età',
+      verifica: () => {
+        const v = el.eta.value.trim();
+        if (!v) return 'Indica la tua età.';
+        const n = Number(v);
+        if (!Number.isInteger(n) || n < 1 || n > 99) return 'Scrivi l’età in numeri, ad esempio 25.';
+        if (n < etaMin) return `L’iscrizione è possibile dai ${etaMin} anni in su.`;
+        return '';
+      },
+    },
+    {
+      id: 'f-tel', focus: 'f-tel', etichetta: 'Telefono',
+      verifica: () => {
+        const v = el.telefono.value.trim();
+        if (!v) return 'Indica un numero di telefono.';
+        const cifre = v.replace(/\D/g, '');
+        if (!/^[+\d][\d\s./-]*$/.test(v) || cifre.length < 8 || cifre.length > 15) return 'Il numero non sembra valido: usa solo cifre, spazi e al massimo un + iniziale.';
+        return '';
+      },
+    },
+    { id: 'f-disciplina', focus: 'f-disciplina', etichetta: 'Disciplina', verifica: () => (el.disciplina.value ? '' : 'Scegli una disciplina.') },
+    { id: 'f-esperienza', focus: 'f-esperienza', etichetta: 'Esperienza', verifica: () => (el.esperienza.value ? '' : 'Scegli il tuo livello di esperienza.') },
+    { id: 'f-nicchio', focus: 'f-nicchio', etichetta: 'Contradaiolo/a del Nicchio', verifica: () => (el.nicchio.checked ? '' : 'L’iscrizione è riservata ai contradaioli del Nicchio: conferma per proseguire.') },
+    { id: 'f-privacy', focus: 'f-privacy', etichetta: 'Informativa privacy', verifica: () => (el.privacy.checked ? '' : 'Per proseguire devi dichiarare di aver letto l’informativa privacy.') },
+  ];
+
+  const mostraErrore = (r: Regola, msg: string) => {
+    const box = document.getElementById(r.id)!;
+    const err = document.getElementById(`${r.id}-err`)!;
+    err.textContent = msg;
+    const campo = box.closest('.campo')!;
+    campo.classList.toggle('campo--errore', !!msg);
+    const controlli = box.matches('fieldset') ? box.querySelectorAll('input') : [box];
+    controlli.forEach((c) => (msg ? c.setAttribute('aria-invalid', 'true') : c.removeAttribute('aria-invalid')));
+  };
+
+  const valida = () => {
+    const errori: { r: Regola; msg: string }[] = [];
+    for (const r of regole) {
+      const msg = r.verifica();
+      mostraErrore(r, msg);
+      if (msg) errori.push({ r, msg });
+    }
+    return errori;
+  };
+
+  // Ricontrolla un campo quando cambia, solo dopo il primo tentativo di invio
+  form.addEventListener('input', (e) => {
+    if (!tentato) return;
+    const t = e.target as HTMLElement;
+    const r = regole.find((x) => x.id === t.id || x.id === t.closest('fieldset')?.id);
+    if (r) mostraErrore(r, r.verifica());
+  });
+
+  const conta = form.querySelector<HTMLElement>('[data-conta]')!;
+  el.messaggio.addEventListener('input', () => {
+    const resto = 500 - el.messaggio.value.length;
+    conta.textContent = resto < 100 ? `Restano ${resto} caratteri.` : 'Massimo 500 caratteri.';
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    tentato = true;
+    const errori = valida();
+    if (errori.length) {
+      lista.replaceChildren(
+        ...errori.map(({ r, msg }) => {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = `#${r.focus}`;
+          a.textContent = `${r.etichetta}: ${msg}`;
+          a.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            const t = document.getElementById(r.focus)!;
+            (t.matches('fieldset') ? t.querySelector('input')! : t).focus();
+          });
+          li.append(a);
+          return li;
+        }),
+      );
+      riepilogo.hidden = false;
+      riepilogo.focus();
+      esito.hidden = true;
+      return;
+    }
+    riepilogo.hidden = true;
+
+    const link = linkIscrizione(numero, {
+      nome: el.nome.value.trim().replace(/\s+/g, ' '),
+      eta: String(Number(el.eta.value)),
+      telefono: el.telefono.value.trim(),
+      disciplina: el.disciplina.value,
+      esperienza: el.esperienza.value,
+      messaggio: el.messaggio.value,
+    });
+    esitoLink.href = link;
+    esito.hidden = false;
+
+    // Telefono: apre l'app nella stessa scheda. Computer: WhatsApp Web in una nuova scheda.
+    const mobile = matchMedia('(pointer: coarse)').matches && /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+    if (mobile) {
+      location.href = link;
+    } else {
+      window.open(link, '_blank', 'noopener');
+    }
+    esito.focus();
+  });
+</script>
+
+<style>
+  .modulo {
+    display: grid;
+    gap: var(--s-5);
+  }
+  .modulo__nota {
+    font-size: var(--t-s);
+    color: var(--testo-tenue);
+  }
+  .modulo__coppia {
+    display: grid;
+    gap: var(--s-5);
+  }
+  @media (min-width: 36em) {
+    .modulo__coppia {
+      grid-template-columns: 1fr 1.6fr;
+    }
+  }
+  .campo {
+    display: grid;
+    gap: var(--s-2);
+    border: 0;
+    padding: 0;
+    min-width: 0;
+  }
+  .campo > label,
+  .campo legend {
+    font-weight: 700;
+    font-size: var(--t-s);
+    letter-spacing: 0.04em;
+  }
+  .campo legend {
+    margin-bottom: var(--s-2);
+    padding: 0;
+  }
+  .campo [aria-hidden='true'] {
+    color: var(--rosso);
+  }
+  .campo__facoltativo {
+    font-weight: 400;
+    color: var(--testo-tenue);
+  }
+  input[type='text'],
+  input[type='number'],
+  input[type='tel'],
+  textarea {
+    width: 100%;
+    min-height: 3.1rem;
+    padding: 0.7rem 0.9rem;
+    border: 2px solid rgb(7 26 61 / 0.35);
+    border-radius: var(--raggio);
+    background: #fff;
+    color: var(--blu-notte);
+    transition:
+      border-color 0.2s,
+      box-shadow 0.2s;
+  }
+  textarea {
+    resize: vertical;
+    min-height: 7rem;
+  }
+  input:hover,
+  textarea:hover {
+    border-color: var(--blu-nicchio);
+  }
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: none;
+    border-color: var(--blu-nicchio);
+    box-shadow: 0 0 0 4px rgb(11 58 140 / 0.25);
+  }
+  .campo__aiuto {
+    font-size: var(--t-xs);
+    color: var(--testo-tenue);
+  }
+  .campo__errore {
+    font-size: var(--t-s);
+    font-weight: 600;
+    color: #a00d25;
+  }
+  .campo__errore:empty {
+    display: none;
+  }
+  .campo__errore:not(:empty)::before {
+    content: '✕ ';
+  }
+  .campo--errore input:not([type='radio'], [type='checkbox']),
+  .campo--errore textarea {
+    border-color: #a00d25;
+    background: #fff6f7;
+  }
+
+  /* Scelte (radio a pulsante) */
+  .scelte__griglia {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--s-2);
+  }
+  @media (min-width: 36em) {
+    .scelte__griglia {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .scelte__griglia--3 {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .scelta {
+    position: relative;
+    display: block;
+    cursor: pointer;
+  }
+  .scelta input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    margin: 0;
+    cursor: pointer;
+  }
+  .scelta__corpo {
+    display: grid;
+    gap: 0.15rem;
+    height: 100%;
+    padding: 0.8rem 0.9rem;
+    border: 2px solid rgb(7 26 61 / 0.35);
+    background: #fff;
+    transition:
+      border-color 0.2s,
+      background-color 0.2s,
+      color 0.2s,
+      transform 0.2s var(--ease-colpo);
+  }
+  .scelta:hover .scelta__corpo {
+    border-color: var(--blu-nicchio);
+    transform: translateY(-2px);
+  }
+  .scelta__num {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    color: var(--rosso);
+  }
+  .scelta__nome {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .scelta__desc {
+    font-size: var(--t-xs);
+    color: var(--testo-tenue);
+  }
+  .scelta input:checked + .scelta__corpo {
+    background: var(--blu-notte);
+    border-color: var(--blu-notte);
+    color: var(--avorio);
+    box-shadow: inset 0 -5px 0 var(--oro);
+  }
+  .scelta input:checked + .scelta__corpo .scelta__num {
+    color: var(--oro);
+  }
+  .scelta input:checked + .scelta__corpo .scelta__desc {
+    color: var(--avorio-80);
+  }
+  .scelta input:focus-visible + .scelta__corpo {
+    outline: 3px solid var(--blu-nicchio);
+    outline-offset: 3px;
+  }
+  .campo--errore .scelta__corpo {
+    border-color: #a00d25;
+  }
+
+  /* Caselle di spunta */
+  .spunta {
+    grid-template-columns: auto 1fr;
+    align-items: start;
+    column-gap: var(--s-3);
+  }
+  .spunta input {
+    appearance: none;
+    width: 1.6rem;
+    height: 1.6rem;
+    margin: 0;
+    border: 2px solid var(--blu-notte);
+    background: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .spunta input::after {
+    content: '';
+    width: 0.9rem;
+    height: 0.5rem;
+    border: solid var(--oro);
+    border-width: 0 0 3px 3px;
+    transform: rotate(-45deg) translate(1px, -2px) scale(0);
+    transition: transform 0.2s var(--ease-colpo);
+  }
+  .spunta input:checked {
+    background: var(--blu-notte);
+  }
+  .spunta input:checked::after {
+    transform: rotate(-45deg) translate(1px, -2px) scale(1);
+  }
+  .spunta input:focus-visible {
+    outline: 3px solid var(--blu-nicchio);
+    outline-offset: 3px;
+  }
+  .campo--errore.spunta input {
+    border-color: #a00d25;
+  }
+  .spunta label {
+    padding-top: 0.15rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .spunta label a {
+    color: var(--blu-nicchio);
+  }
+  .spunta .campo__errore {
+    grid-column: 2;
+  }
+
+  .modulo__invia {
+    justify-self: start;
+    font-size: 1.2rem;
+    padding-inline: 1.8em;
+  }
+  .modulo__invia :global(svg) {
+    width: 1.4em;
+    height: 1.4em;
+  }
+  .modulo__invia:hover :global(svg) {
+    transform: rotate(-10deg) scale(1.1);
+  }
+  .modulo__invia:focus-visible {
+    outline-color: var(--blu-nicchio);
+  }
+  .modulo__info {
+    font-size: var(--t-s);
+    color: var(--testo-tenue);
+    max-width: 36em;
+  }
+
+  .riepilogo {
+    padding: var(--s-4) var(--s-5);
+    border: 2px solid #a00d25;
+    border-left-width: 8px;
+    background: #fff6f7;
+    color: var(--blu-notte);
+  }
+  .riepilogo:focus-visible {
+    outline-color: var(--blu-nicchio);
+  }
+  .riepilogo__titolo {
+    font-weight: 700;
+    margin-bottom: var(--s-2);
+  }
+  .riepilogo ul {
+    padding-left: 1.2em;
+    display: grid;
+    gap: var(--s-1);
+  }
+  .riepilogo a {
+    color: #a00d25;
+    font-weight: 600;
+  }
+  .esito {
+    padding: var(--s-5);
+    background: var(--blu-notte);
+    color: var(--avorio);
+    border-left: 8px solid #25d366;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .esito[hidden] {
+    display: none;
+  }
+  .esito__titolo {
+    font-family: var(--font-display);
+    font-size: var(--t-xl);
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+  .esito a {
+    color: var(--oro);
+  }
+</style>

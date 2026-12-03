@@ -1,0 +1,175 @@
+---
+import Logo from './Logo.astro';
+import Icona from './Icona.astro';
+import { SITE, MENU } from '../config/site';
+import { url } from '../lib/url';
+const anno = new Date().getFullYear();
+const social = [
+  { nome: 'Instagram', href: SITE.social.instagram, ico: 'instagram' },
+  { nome: 'Facebook', href: SITE.social.facebook, ico: 'facebook' },
+  { nome: 'TikTok', href: SITE.social.tiktok, ico: 'tiktok' },
+] as const;
+---
+<footer class="piede">
+  <div class="piede__fasce" aria-hidden="true"></div>
+  <div class="contenitore">
+    <div class="piede__alto">
+      <div class="piede__marchio">
+        <Logo />
+        <p class="piede__motto">{SITE.motto}</p>
+      </div>
+      <nav aria-label="Pie' di pagina" class="piede__nav">
+        <ul role="list">
+          {MENU.map((v) => <li><a href={url(v.href)}>{v.label}</a></li>)}
+          <li><a href={url('/privacy/')}>Privacy</a></li>
+        </ul>
+      </nav>
+      <div class="piede__contatti">
+        <p class="piede__titoletto">Contatti</p>
+        <a href={`mailto:${SITE.email}`}><Icona nome="mail" />{SITE.email}</a>
+        <a href={`https://wa.me/${SITE.whatsapp}`} target="_blank" rel="noopener"><Icona nome="whatsapp" />{SITE.telefonoLeggibile}<span class="sr-only"> (WhatsApp, si apre in una nuova scheda)</span></a>
+        <ul class="piede__social" role="list">
+          {social.map((s) => (
+            <li>
+              <a href={s.href} target="_blank" rel="noopener me">
+                <Icona nome={s.ico} />
+                <span class="sr-only">{s.nome} (si apre in una nuova scheda)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="piede__basso">
+      <p class="piede__indipendenza">
+        <strong>{SITE.indipendenza}.</strong> {SITE.disclaimer}
+      </p>
+      <p class="piede__legale">
+        © {anno} {SITE.ragioneSociale} · C.F. {SITE.legale.codiceFiscale} · Sede legale: {SITE.legale.sedeLegale} ·
+        <a href={url('/privacy/')}>Informativa privacy</a> · Nessun cookie, nessun tracciamento.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .piede {
+    position: relative;
+    background: var(--blu-abisso);
+    padding-bottom: var(--s-6);
+    font-size: var(--t-s);
+  }
+  .piede__fasce {
+    height: 10px;
+    background: var(--fasce);
+    margin-bottom: var(--s-8);
+  }
+  .piede__alto {
+    display: grid;
+    gap: var(--s-7);
+    padding-bottom: var(--s-7);
+    border-bottom: 1px solid var(--bordo);
+  }
+  @media (min-width: 48em) {
+    .piede__alto {
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+    }
+  }
+  .piede__marchio :global(.logo) {
+    width: min(100%, 17rem);
+    height: auto;
+    color: var(--avorio);
+  }
+  .piede__motto {
+    margin-top: var(--s-4);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--t-l);
+    color: var(--avorio-80);
+  }
+  .piede__nav ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .piede__nav a {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+  }
+  .piede__nav a:hover {
+    color: var(--oro);
+  }
+  .piede__contatti {
+    display: grid;
+    align-content: start;
+    gap: var(--s-3);
+  }
+  .piede__titoletto {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+  .piede__contatti > a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .piede__contatti > a:hover {
+    color: var(--oro);
+  }
+  .piede__contatti :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    flex: none;
+    color: var(--oro);
+  }
+  .piede__social {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: var(--s-2);
+    margin-top: var(--s-2);
+  }
+  .piede__social a {
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 1px solid var(--bordo);
+    transition:
+      background-color var(--durata),
+      color var(--durata),
+      transform var(--durata) var(--ease-colpo);
+  }
+  .piede__social a :global(svg) {
+    color: inherit;
+  }
+  .piede__social a:hover {
+    background: var(--oro);
+    color: var(--blu-notte);
+    transform: translateY(-3px) rotate(-4deg);
+  }
+  .piede__basso {
+    display: grid;
+    gap: var(--s-3);
+    padding-top: var(--s-5);
+    color: var(--testo-tenue);
+    font-size: var(--t-xs);
+    line-height: 1.7;
+  }
+  .piede__indipendenza strong {
+    color: var(--avorio);
+  }
+  .piede__basso a {
+    color: var(--avorio);
+  }
+</style>

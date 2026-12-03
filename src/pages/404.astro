@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Icona from '../components/Icona.astro';
+import { url } from '../lib/url';
+---
+<Base titolo="Pagina non trovata" descrizione="La pagina che cerchi non esiste." noindex>
+  <section class="ko" aria-labelledby="t-ko">
+    <div class="ko__corde" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="contenitore ko__corpo">
+      <p class="ko__conta" aria-hidden="true" data-conta>1</p>
+      <p class="occhiello">Errore 404</p>
+      <h1 id="t-ko" class="ko__titolo">Sei finito<br /><span>al tappeto…</span></h1>
+      <p class="lead ko__testo">
+        La pagina che cerchi non c’è, o forse è stata spostata. Nessun problema: l’arbitro sta contando, ma hai ancora tempo per rialzarti.
+      </p>
+      <div class="ko__azioni">
+        <a class="btn" href={url('/')}><Icona nome="prec" /> Torna all’angolo (home)</a>
+        <a class="btn btn--contorno btn--chiaro" href={url('/iscrizioni/')}>Contattaci</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // L'arbitro conta fino a 9… e tu ti rialzi.
+  const el = document.querySelector<HTMLElement>('[data-conta]')!;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let n = 1;
+    const t = setInterval(() => {
+      n++;
+      el.textContent = String(n);
+      el.classList.remove('batti');
+      void el.offsetWidth;
+      el.classList.add('batti');
+      if (n === 9) {
+        clearInterval(t);
+        setTimeout(() => {
+          el.textContent = 'In piedi!';
+          el.classList.add('fine');
+        }, 900);
+      }
+    }, 750);
+  } else {
+    el.textContent = '9';
+  }
+</script>
+
+<style>
+  .ko {
+    isolation: isolate;
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding: calc(var(--header-h) + var(--s-6)) 0 var(--s-8);
+    overflow: hidden;
+    background: radial-gradient(ellipse 60% 70% at 70% 0%, rgb(200 16 46 / 0.3), transparent 70%), var(--blu-notte);
+  }
+  .ko__corde {
+    position: absolute;
+    left: -10%;
+    right: -10%;
+    top: 58%;
+    display: grid;
+    gap: 2.4rem;
+    transform: rotate(-8deg);
+    opacity: 0.25;
+  }
+  .ko__corde span {
+    height: 6px;
+    border-radius: 6px;
+    background: var(--rosso);
+  }
+  .ko__corde span:nth-child(2) {
+    background: var(--avorio);
+  }
+  .ko__corde span:nth-child(3) {
+    background: var(--blu-chiaro);
+  }
+  .ko__corpo {
+    position: relative;
+  }
+  .ko__conta {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+    font-family: var(--font-display);
+    font-size: clamp(10rem, 30vw, 26rem);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 2px rgb(242 194 48 / 0.35);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .ko__conta.batti {
+    animation: batti 0.6s var(--ease-colpo);
+  }
+  .ko__conta.fine {
+    top: 0;
+    translate: none;
+    font-size: clamp(3rem, 9vw, 7rem);
+    color: rgb(242 194 48 / 0.16);
+    -webkit-text-stroke: 0;
+    animation: batti 0.6s var(--ease-colpo);
+  }
+  @keyframes batti {
+    from {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+  .ko__titolo {
+    margin-top: var(--s-4);
+    font-size: var(--t-3xl);
+    line-height: 0.88;
+  }
+  .ko__titolo span {
+    color: transparent;
+    -webkit-text-stroke: max(2px, 0.02em) var(--oro);
+  }
+  .ko__testo {
+    margin-top: var(--s-5);
+  }
+  .ko__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+</style>

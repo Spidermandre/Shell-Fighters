@@ -1,0 +1,115 @@
+---
+import { Picture } from 'astro:assets';
+import Pagina from '../../layouts/Pagina.astro';
+import Icona from '../../components/Icona.astro';
+import { DISCIPLINE } from '../../data/discipline';
+import { url } from '../../lib/url';
+---
+<Pagina
+  titolo="Discipline"
+  descrizione="MMA, Kickboxing, Muay Thai e Boxe a Siena: cosa sono, a chi sono adatte e come ci si allena con Shell Fighters."
+  occhiello="Round 02 · Discipline"
+  titoloGrande="Scegli il tuo <em>angolo</em>"
+  sottotitolo="Quattro discipline, una sola palestra. Tutte aperte a ragazzi e adulti, dal primo giorno all’agonismo."
+>
+  <section class="sezione elenco" aria-label="Le quattro discipline">
+    <div class="contenitore">
+      <ol class="elenco__lista" role="list">
+        {DISCIPLINE.map((d, i) => (
+          <li class:list={['riga', { 'riga--inversa': i % 2 === 1 }]}>
+            <div class="riga__foto duotone" data-rivela>
+              <Picture src={d.foto} alt={d.alt} widths={[600, 900, 1200]} sizes="(min-width: 60em) 50vw, 100vw" formats={['avif', 'webp']} loading={i === 0 ? 'eager' : 'lazy'} />
+            </div>
+            <div class="riga__testo" data-rivela style="--ritardo:.1s">
+              <span class="riga__numero" aria-hidden="true">{d.numero}</span>
+              <h2 class="riga__nome">{d.nome}</h2>
+              <p class="riga__claim">{d.claim}</p>
+              <p class="riga__desc">{d.breve}</p>
+              <ul class="riga__armi" role="list" aria-label="Tecniche">
+                {d.armi.map((a) => <li>{a}</li>)}
+              </ul>
+              <a class="btn btn--contorno" href={url(`/discipline/${d.slug}/`)}>
+                Scopri {d.nome}<Icona nome="freccia" />
+              </a>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .elenco__lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-9);
+  }
+  .riga {
+    display: grid;
+    gap: var(--s-6);
+    align-items: center;
+  }
+  @media (min-width: 60em) {
+    .riga {
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--s-8);
+    }
+    .riga--inversa .riga__foto {
+      order: 2;
+    }
+  }
+  .riga__foto {
+    aspect-ratio: 16 / 11;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+  }
+  .riga__testo {
+    position: relative;
+    isolation: isolate;
+  }
+  .riga__numero {
+    position: absolute;
+    z-index: -1;
+    top: -0.45em;
+    right: 0;
+    font-family: var(--font-display);
+    font-size: var(--t-mostro);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--avorio-15);
+  }
+  .riga__nome {
+    font-size: var(--t-3xl);
+    line-height: 0.85;
+  }
+  .riga__claim {
+    margin-top: var(--s-3);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--t-xl);
+    color: var(--oro);
+  }
+  .riga__desc {
+    margin-top: var(--s-4);
+    max-width: 32em;
+    color: var(--avorio-80);
+    font-size: var(--t-l);
+  }
+  .riga__armi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    list-style: none;
+    padding: 0;
+    margin: var(--s-5) 0 var(--s-6);
+  }
+  .riga__armi li {
+    padding: 0.3em 0.75em;
+    border: 1px solid var(--avorio-15);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+</style>

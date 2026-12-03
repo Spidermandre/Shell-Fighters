@@ -1,0 +1,89 @@
+---
+/** Layout delle pagine interne: intestazione con titolo monumentale + fasce. */
+import Base from './Base.astro';
+
+interface Props {
+  titolo: string;
+  descrizione?: string;
+  occhiello: string;
+  /** Titolo grande (può contenere <em>). Se assente usa `titolo`. */
+  titoloGrande?: string;
+  sottotitolo?: string;
+  immagine?: string;
+  tipo?: 'website' | 'article';
+}
+const { titolo, descrizione, occhiello, titoloGrande, sottotitolo, immagine, tipo } = Astro.props;
+---
+<Base titolo={titolo} descrizione={descrizione} immagine={immagine} tipo={tipo}>
+  <section class="intestazione" aria-labelledby="titolo-pagina">
+    <div class="intestazione__fondo" aria-hidden="true"></div>
+    <div class="contenitore intestazione__corpo">
+      <p class="occhiello">{occhiello}</p>
+      <h1 id="titolo-pagina" class="intestazione__titolo" set:html={titoloGrande ?? titolo} />
+      {sottotitolo && <p class="intestazione__sotto">{sottotitolo}</p>}
+      <slot name="intestazione" />
+    </div>
+    <div class="corde intestazione__corde" aria-hidden="true"><span></span><span></span><span></span></div>
+  </section>
+  <slot />
+</Base>
+
+<style>
+  .intestazione {
+    position: relative;
+    padding: calc(var(--header-h) + var(--s-8)) 0 var(--s-8);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .intestazione__fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(ellipse 60% 90% at 85% -20%, rgb(23 75 166 / 0.85), transparent 65%),
+      radial-gradient(ellipse 40% 60% at 0% 110%, rgb(200 16 46 / 0.22), transparent 70%);
+  }
+  .intestazione__fondo::after {
+    content: '';
+    position: absolute;
+    right: -6rem;
+    top: 0;
+    bottom: 0;
+    width: 22rem;
+    background: var(--fasce);
+    opacity: 0.08;
+    transform: skewX(-12deg);
+  }
+  .intestazione__titolo {
+    margin-top: var(--s-4);
+    font-size: var(--t-3xl);
+    line-height: 0.88;
+    max-width: 14ch;
+    animation: alza 0.9s var(--ease-colpo) both;
+  }
+  .intestazione__titolo :global(em) {
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 2px var(--oro);
+  }
+  .intestazione__sotto {
+    margin-top: var(--s-5);
+    max-width: 38em;
+    font-size: var(--t-l);
+    color: var(--avorio-80);
+    animation: alza 0.9s 0.1s var(--ease-colpo) both;
+  }
+  .intestazione__corde {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: var(--s-5);
+    opacity: 0.55;
+  }
+  @keyframes alza {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+</style>

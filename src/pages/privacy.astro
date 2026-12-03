@@ -1,0 +1,102 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import { SITE } from '../config/site';
+// TODO: testo SEGNAPOSTO. Far verificare l'informativa da un consulente prima della pubblicazione definitiva.
+const aggiornata = '3 dicembre 2026'; // TODO: aggiornare la data a ogni modifica
+---
+<Pagina
+  titolo="Informativa privacy"
+  descrizione="Informativa sul trattamento dei dati personali raccolti dal modulo di iscrizione di Shell Fighters. Nessun cookie, nessun tracciamento."
+  occhiello="Privacy"
+  titoloGrande="Informativa <em>privacy</em>"
+  sottotitolo={`Ai sensi degli artt. 13 e 14 del Regolamento (UE) 2016/679 (GDPR). Ultimo aggiornamento: ${aggiornata}.`}
+>
+  <section class="sezione" aria-label="Testo dell'informativa">
+    <div class="contenitore">
+      <div class="prosa">
+        <blockquote><p>Testo segnaposto da completare e far verificare prima della pubblicazione definitiva.</p></blockquote>
+
+        <h2>1. Titolare del trattamento</h2>
+        <p>
+          Il titolare del trattamento è {SITE.legale.titolareTrattamento}, con sede legale in {SITE.legale.sedeLegale},
+          codice fiscale {SITE.legale.codiceFiscale}. Per qualsiasi richiesta puoi scrivere a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        </p>
+
+        <h2>2. Quali dati raccogliamo</h2>
+        <p>Attraverso il modulo di richiesta di iscrizione raccogliamo solo i dati che inserisci tu:</p>
+        <ul>
+          <li>nome e cognome;</li>
+          <li>età;</li>
+          <li>numero di telefono;</li>
+          <li>disciplina di interesse e livello di esperienza;</li>
+          <li>dichiarazione di appartenenza alla Contrada del Nicchio;</li>
+          <li>eventuale messaggio libero.</li>
+        </ul>
+
+        <h2>3. Come funziona il modulo</h2>
+        <p>
+          <strong>Il sito non salva e non trasmette i tuoi dati a nessun server.</strong> Quando premi “Invia la richiesta su WhatsApp”,
+          il tuo browser compone un messaggio con i dati inseriti e apre WhatsApp (app o WhatsApp Web). Il messaggio arriva
+          all’associazione solo se decidi tu di inviarlo.
+        </p>
+        <p>
+          L’invio avviene tramite il servizio WhatsApp, fornito da WhatsApp Ireland Ltd. (gruppo Meta), che tratta i dati secondo
+          la propria informativa privacy, consultabile sul sito di WhatsApp.
+        </p>
+
+        <h2>4. Perché trattiamo i dati (finalità e base giuridica)</h2>
+        <ul>
+          <li>
+            <strong>Ricontattarti e valutare la richiesta di iscrizione</strong>, compresa la verifica dei requisiti (appartenenza al Nicchio, età minima di {SITE.etaMinima} anni).
+            Base giuridica: misure precontrattuali adottate su tua richiesta (art. 6.1.b GDPR).
+          </li>
+          <li>
+            <strong>Rispondere alle tue domande</strong> inviate tramite WhatsApp o email. Base giuridica: tua richiesta (art. 6.1.b GDPR).
+          </li>
+        </ul>
+        <p>I dati non sono usati per attività di marketing, non sono ceduti a terzi e non sono oggetto di profilazione.</p>
+
+        <h2>5. Per quanto tempo li conserviamo</h2>
+        <p>
+          Conserviamo i dati per il tempo necessario a gestire la richiesta e comunque non oltre 12 mesi dal contatto, salvo che tu diventi socio:
+          in quel caso si applicano le regole previste per la gestione dei soci. <!-- TODO: confermare i tempi di conservazione -->
+        </p>
+
+        <h2>6. Chi può vedere i dati</h2>
+        <p>
+          Solo i membri del direttivo dell’associazione e gli incaricati alla gestione delle iscrizioni, oltre ai fornitori dei servizi
+          di comunicazione usati (WhatsApp, posta elettronica).
+        </p>
+
+        <h2>7. Cookie e tracciamento</h2>
+        <p>
+          <strong>Questo sito non usa cookie, né tecnici né di profilazione, e non usa strumenti di statistica o tracciamento.</strong>
+          Per questo non trovi alcun banner dei cookie.
+        </p>
+        <ul>
+          <li>I caratteri tipografici sono ospitati direttamente sul sito, senza servizi esterni.</li>
+          <li>
+            La mappa della pagina Contatti è fornita da OpenStreetMap: quando la visualizzi, il tuo browser scarica le immagini della mappa dai server di OpenStreetMap,
+            che ricevono il tuo indirizzo IP come avviene per qualsiasi pagina web. OpenStreetMap non installa cookie di tracciamento.
+          </li>
+          <li>
+            Il sito è ospitato da GitHub Pages (GitHub Inc.), che per ragioni di sicurezza può registrare in forma tecnica gli indirizzi IP dei visitatori.
+          </li>
+        </ul>
+
+        <h2>8. I tuoi diritti</h2>
+        <p>
+          Puoi chiedere in qualsiasi momento l’accesso ai tuoi dati, la rettifica, la cancellazione, la limitazione del trattamento,
+          la portabilità o opporti al trattamento (artt. 15–22 GDPR), scrivendo a <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+          Hai inoltre il diritto di presentare reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).
+        </p>
+
+        <h2>9. Minori</h2>
+        <p>
+          L’iscrizione è possibile dai {SITE.etaMinima} anni. Per i minorenni il contatto successivo alla richiesta avverrà anche con un genitore
+          o con chi esercita la responsabilità genitoriale. <!-- TODO: verificare la procedura per i minorenni -->
+        </p>
+      </div>
+    </div>
+  </section>
+</Pagina>

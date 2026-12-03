@@ -1,0 +1,26 @@
+{
+  "name": "shell-fighters",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sito di Shell Fighters, associazione sportiva di contradaioli del Nicchio – Siena",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "brand": "node scripts/genera-brand.mjs",
+    "placeholder": "node scripts/genera-segnaposto.mjs",
+    "check": "astro check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource/anton": "^5.3.0",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  }
+}

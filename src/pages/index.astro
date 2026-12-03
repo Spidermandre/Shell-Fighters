@@ -1,0 +1,410 @@
+---
+import { Picture } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Nastro from '../components/Nastro.astro';
+import Round from '../components/Round.astro';
+import DisciplinaCard from '../components/DisciplinaCard.astro';
+import EventoCard from '../components/EventoCard.astro';
+import Icona from '../components/Icona.astro';
+import Logo from '../components/Logo.astro';
+import { DISCIPLINE } from '../data/discipline';
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+import fotoChiSiamo from '../assets/foto/chi-siamo.jpg';
+
+const eventi = (await getCollection('eventi', ({ data }) => !data.bozza))
+  .sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf())
+  .slice(0, 3);
+---
+<Base>
+  <Hero />
+  <Nastro />
+
+  <!-- ROUND 01 — Chi siamo -->
+  <section class="sezione chi" aria-labelledby="t-chi">
+    <div class="contenitore chi__griglia">
+      <div class="chi__testo">
+        <Round numero="01" occhiello="Chi siamo" titolo="Sport da combattimento, <em>sangue di Contrada</em>" id="t-chi" />
+        <div class="chi__corpo" data-rivela>
+          <p class="lead">
+            Shell Fighters nasce dentro il Nicchio: un gruppo di contradaioli che ha deciso di portare in palestra lo stesso spirito che si respira in Società e per le strade del rione.
+          </p>
+          <p>
+            Ci alleniamo in MMA, Kickboxing, Muay Thai e Boxe, ragazzi e adulti insieme, dai principianti agli agonisti. Il nome viene dal nostro simbolo, la conchiglia: dura fuori, unita dentro.
+          </p>
+          <p class="chi__chiusa">
+            <strong>Siamo una società chiusa:</strong> l’iscrizione è riservata ai contradaioli del Nicchio, dai {SITE.etaMinima} anni in su.
+          </p>
+        </div>
+        <ul class="chi__numeri" role="list" data-rivela style="--ritardo:.1s">
+          <li><b>4</b><span>discipline</span></li>
+          <li><b>1</b><span>Contrada</span></li>
+          <li><b>0</b><span>scorciatoie</span></li>
+        </ul>
+      </div>
+      <figure class="chi__figura" data-rivela style="--ritardo:.15s">
+        <div class="duotone chi__foto">
+          <Picture src={fotoChiSiamo} alt="Immagine segnaposto per il gruppo in palestra" widths={[420, 700, 900]} sizes="(min-width: 60em) 40vw, 90vw" formats={['avif', 'webp']} loading="lazy" />
+        </div>
+        <blockquote class="chi__citazione citazione">
+          <p>“La conchiglia si porta nel cuore. Sul tappeto, si porta addosso.”</p>
+        </blockquote>
+        <div class="chi__sigillo" aria-hidden="true"><Logo variante="icona" /></div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ROUND 02 — Discipline -->
+  <section class="sezione sezione--abisso discipline" aria-labelledby="t-discipline">
+    <div class="contenitore">
+      <div class="discipline__testa">
+        <Round numero="02" occhiello="Discipline" titolo="Quattro modi di <em>salire sul ring</em>" id="t-discipline" />
+        <p class="lead" data-rivela>Ogni disciplina ha la sua scuola, le sue armi e il suo carattere. Scegli da dove partire: puoi sempre cambiare angolo.</p>
+      </div>
+      <ul class="discipline__griglia" role="list">
+        {DISCIPLINE.map((d, i) => (
+          <li data-rivela style={`--ritardo:${i * 0.08}s`}><DisciplinaCard d={d} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ROUND 03 — Come funziona -->
+  <section class="sezione sezione--chiara come" aria-labelledby="t-come">
+    <div class="contenitore">
+      <Round numero="03" occhiello="Come si entra" titolo="Tre passi, <em>nessun giro di parole</em>" id="t-come" />
+      <ol class="come__passi" role="list">
+        <li data-rivela>
+          <span class="come__n" aria-hidden="true">1</span>
+          <h3>Compila il modulo</h3>
+          <p>Nome, età, disciplina e livello. Due minuti, poi si apre WhatsApp con il messaggio già pronto.</p>
+        </li>
+        <li data-rivela style="--ritardo:.1s">
+          <span class="come__n" aria-hidden="true">2</span>
+          <h3>Ti ricontattiamo</h3>
+          <p>Ti scriviamo noi per conoscerci, verificare l’appartenenza al Nicchio e darti tutte le informazioni, prezzi compresi.</p>
+        </li>
+        <li data-rivela style="--ritardo:.2s">
+          <span class="come__n" aria-hidden="true">3</span>
+          <h3>Sali sul tappeto</h3>
+          <p>Bende, scarpe da ginnastica e voglia di lavorare. Al resto pensiamo insieme, un round alla volta.</p>
+        </li>
+      </ol>
+      <p class="come__nota" data-rivela>
+        <strong>Riservato ai contradaioli del Nicchio.</strong> Non è una palestra aperta al pubblico: è casa nostra.
+      </p>
+    </div>
+  </section>
+
+  <!-- ROUND 04 — Eventi -->
+  <section class="sezione eventi" aria-labelledby="t-eventi">
+    <div class="contenitore">
+      <div class="eventi__testa">
+        <Round numero="04" occhiello="Eventi e news" titolo="Dalla <em>palestra</em>" id="t-eventi" />
+        <a class="link-freccia" href={url('/eventi/')} data-rivela>Tutti gli eventi <Icona nome="freccia" /></a>
+      </div>
+      <ul class="eventi__griglia" role="list">
+        {eventi.map((e, i) => (
+          <li data-rivela style={`--ritardo:${i * 0.08}s`}><EventoCard evento={e} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Nastro variante="rosso" voci={['Il gong è suonato', 'Tocca a te', 'Forza Nicchio']} />
+
+  <!-- Chiamata finale -->
+  <section class="sezione gong" aria-labelledby="t-gong">
+    <div class="gong__fondo" aria-hidden="true"></div>
+    <div class="contenitore gong__corpo">
+      <p class="occhiello" data-rivela>Ultimo round</p>
+      <h2 id="t-gong" class="gong__titolo" data-rivela>Il gong<br /><span>è suonato.</span></h2>
+      <p class="lead gong__lead" data-rivela>Se porti il Nicchio nel cuore, è il momento di portarlo anche in palestra. Compila la richiesta: ti ricontattiamo noi.</p>
+      <div class="gong__azioni" data-rivela>
+        <a class="btn" href={url('/iscrizioni/')}>Richiedi l’iscrizione <Icona nome="freccia" /></a>
+        <a class="btn btn--contorno btn--chiaro" href={url('/orari/')}>Guarda gli orari</a>
+      </div>
+      <p class="gong__indipendenza">{SITE.indipendenza}.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ROUND 01 */
+  .chi {
+    padding-top: calc(var(--s-9) + 1.5rem);
+  }
+  .chi__griglia {
+    display: grid;
+    gap: var(--s-8);
+  }
+  @media (min-width: 60em) {
+    .chi__griglia {
+      grid-template-columns: 1.15fr 1fr;
+      align-items: center;
+    }
+  }
+  .chi__corpo > * + * {
+    margin-top: var(--s-4);
+  }
+  .chi__corpo p:not(.lead) {
+    max-width: 36em;
+    color: var(--avorio-80);
+  }
+  .chi__chiusa strong {
+    color: var(--oro);
+  }
+  .chi__numeri {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-4) clamp(1rem, 5vw, 2rem);
+    list-style: none;
+    padding: var(--s-6) 0 0;
+    margin-top: var(--s-6);
+    border-top: 1px solid var(--bordo);
+  }
+  .chi__numeri li {
+    display: grid;
+  }
+  .chi__numeri b {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: clamp(3rem, 2rem + 4vw, 4.5rem);
+    line-height: 1;
+    color: var(--oro);
+  }
+  .chi__numeri li:nth-child(3) b {
+    color: var(--rosso-acceso);
+  }
+  .chi__numeri span {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--testo-tenue);
+  }
+  .chi__figura {
+    position: relative;
+    margin: 0 0 var(--s-6) var(--s-5);
+  }
+  .chi__figura::before {
+    /* cornice spostata, come una bandiera dietro la foto */
+    content: '';
+    position: absolute;
+    inset: calc(-1 * var(--s-5)) var(--s-5) var(--s-5) calc(-1 * var(--s-5));
+    background: var(--fasce);
+    opacity: 0.9;
+    clip-path: polygon(0 0, 100% 0, 100% 12px, 12px 12px, 12px 100%, 0 100%);
+  }
+  .chi__foto {
+    aspect-ratio: 4 / 5;
+  }
+  .chi__citazione {
+    position: absolute;
+    right: calc(-1 * var(--s-3));
+    bottom: calc(-1 * var(--s-6));
+    max-width: 19rem;
+    padding: var(--s-5);
+    background: var(--rosso);
+    color: #fff;
+    font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.7rem);
+    box-shadow: 0 20px 40px rgb(0 0 0 / 0.4);
+  }
+  .chi__sigillo {
+    position: absolute;
+    top: var(--s-4);
+    right: var(--s-4);
+    width: 3.5rem;
+    opacity: 0.95;
+  }
+
+  /* ROUND 02 */
+  .discipline {
+    background:
+      linear-gradient(180deg, transparent, rgb(11 58 140 / 0.18)),
+      var(--blu-abisso);
+  }
+  .discipline__testa {
+    display: grid;
+    gap: var(--s-4);
+    margin-bottom: var(--s-7);
+  }
+  .discipline__testa :global(.round) {
+    margin-bottom: 0;
+  }
+  @media (min-width: 60em) {
+    .discipline__testa {
+      grid-template-columns: 1.3fr 1fr;
+      align-items: end;
+    }
+  }
+  .discipline__griglia {
+    display: grid;
+    gap: var(--s-5);
+    list-style: none;
+    padding: 0;
+  }
+  @media (min-width: 40em) {
+    .discipline__griglia {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (min-width: 72em) {
+    .discipline__griglia {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .discipline__griglia li:nth-child(even) {
+      margin-top: var(--s-7);
+    }
+  }
+
+  /* ROUND 03 */
+  .come__passi {
+    display: grid;
+    gap: var(--s-6);
+    list-style: none;
+    padding: 0;
+    counter-reset: passo;
+  }
+  @media (min-width: 52em) {
+    .come__passi {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .come__passi li {
+    position: relative;
+    padding-top: var(--s-6);
+    border-top: 4px solid var(--blu-notte);
+  }
+  .come__passi li:nth-child(2) {
+    border-color: var(--oro);
+  }
+  .come__passi li:nth-child(3) {
+    border-color: var(--rosso);
+  }
+  .come__n {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 5rem;
+    line-height: 0.8;
+    color: var(--blu-nicchio);
+    margin-bottom: var(--s-4);
+  }
+  .come__passi h3 {
+    font-size: var(--t-xl);
+    margin-bottom: var(--s-3);
+  }
+  .come__passi p {
+    color: var(--testo-tenue);
+  }
+  .come__nota {
+    margin-top: var(--s-8);
+    padding: var(--s-5) var(--s-5);
+    background: var(--blu-notte);
+    color: var(--avorio);
+    font-size: var(--t-l);
+    font-family: var(--font-serif);
+    font-style: italic;
+    border-left: 6px solid var(--oro);
+  }
+  .come__nota strong {
+    font-family: var(--font-testo);
+    font-style: normal;
+    font-size: var(--t-m);
+    color: var(--oro);
+    margin-right: 0.4em;
+  }
+
+  /* ROUND 04 */
+  .eventi__testa {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: var(--s-4);
+    margin-bottom: var(--s-7);
+  }
+  .eventi__testa :global(.round) {
+    margin-bottom: 0;
+  }
+  .eventi__griglia {
+    display: grid;
+    gap: var(--s-6) var(--s-5);
+    list-style: none;
+    padding: 0;
+  }
+  @media (min-width: 44em) {
+    .eventi__griglia {
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+    }
+  }
+
+  /* Gong */
+  .gong {
+    padding-top: calc(var(--s-9) + 2rem);
+    text-align: center;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .gong__fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 50% 120%, rgb(242 194 48 / 0.28), transparent 55%),
+      radial-gradient(circle at 50% 120%, rgb(200 16 46 / 0.35), transparent 75%);
+  }
+  .gong__fondo::before,
+  .gong__fondo::after {
+    /* onde concentriche del gong */
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -30rem;
+    width: 60rem;
+    height: 60rem;
+    translate: -50% 0;
+    border-radius: 50%;
+    border: 1px solid rgb(242 194 48 / 0.18);
+    box-shadow:
+      0 0 0 6rem rgb(242 194 48 / 0.03),
+      0 0 0 12rem rgb(242 194 48 / 0.02);
+  }
+  .gong__fondo::after {
+    width: 40rem;
+    height: 40rem;
+    bottom: -20rem;
+  }
+  .gong__corpo {
+    display: grid;
+    justify-items: center;
+  }
+  .gong__titolo {
+    margin-top: var(--s-4);
+    font-size: clamp(4rem, 1rem + 11vw, 11.5rem);
+    line-height: 0.98;
+  }
+  .gong__titolo span {
+    color: transparent;
+    -webkit-text-stroke: max(2px, 0.02em) var(--oro);
+  }
+  .gong__lead {
+    margin-top: var(--s-5);
+  }
+  .gong__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+  }
+  .gong__indipendenza {
+    margin-top: var(--s-8);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--t-l);
+    color: var(--avorio-60);
+  }
+</style>

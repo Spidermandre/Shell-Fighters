@@ -1,0 +1,13 @@
+{
+  "name": "Shell Fighters",
+  "short_name": "Shell Fighters",
+  "lang": "it",
+  "start_url": "/Shell-Fighters/",
+  "display": "browser",
+  "background_color": "#071a3d",
+  "theme_color": "#071a3d",
+  "icons": [
+    { "src": "/Shell-Fighters/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/Shell-Fighters/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

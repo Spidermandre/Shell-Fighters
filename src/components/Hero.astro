@@ -1,0 +1,301 @@
+---
+import Logo from './Logo.astro';
+import Icona from './Icona.astro';
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+---
+<section class="hero" aria-labelledby="hero-titolo">
+  <div class="hero__fondo" aria-hidden="true">
+    <div class="hero__faro"></div>
+    <div class="hero__bandiera"></div>
+  </div>
+
+  <div class="contenitore hero__griglia">
+    <div class="hero__conchiglia" aria-hidden="true">
+      <Logo variante="icona" />
+    </div>
+
+    <div class="hero__testo">
+      <p class="hero__occhiello">
+        <span>Siena</span><i></i><span>MMA · Kickboxing · Muay Thai · Boxe</span>
+      </p>
+      <h1 id="hero-titolo" class="hero__titolo">
+        <span class="hero__riga"><span>Shell</span></span>
+        <span class="hero__riga hero__riga--contorno"><span>Fighters</span></span>
+      </h1>
+      <p class="hero__motto">{SITE.motto}</p>
+      <p class="hero__sotto">
+        La palestra dei contradaioli del Nicchio. Quattro discipline, un solo colore addosso.
+      </p>
+      <div class="hero__azioni">
+        <a class="btn" href={url('/iscrizioni/')}>Richiedi l’iscrizione <Icona nome="freccia" /></a>
+        <a class="btn btn--contorno btn--chiaro" href={url('/discipline/')}>Le discipline</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero__piede contenitore" aria-hidden="true">
+    <span class="hero__scorri">Scorri<i></i></span>
+    <span class="hero__coordinate">43°19′N · 11°20′E</span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: max(100svh, 40rem);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding-top: calc(var(--header-h) + var(--s-5));
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .hero__fondo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .hero__faro {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 45% 70% at 72% 18%, rgb(23 75 166 / 0.9), transparent 70%),
+      radial-gradient(ellipse 60% 50% at 10% 100%, rgb(200 16 46 / 0.18), transparent 70%),
+      linear-gradient(180deg, var(--blu-abisso), var(--blu-notte) 60%);
+  }
+  .hero__faro::after {
+    /* cono di luce dall'alto, come sul ring */
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: conic-gradient(from 168deg at 72% -10%, transparent 0deg, rgb(242 194 48 / 0.09) 10deg, transparent 24deg);
+    animation: faro 6s ease-in-out infinite alternate;
+  }
+  @keyframes faro {
+    to {
+      opacity: 0.55;
+    }
+  }
+  .hero__bandiera {
+    /* fasce della bandiera, enormi e appena visibili */
+    position: absolute;
+    top: -20%;
+    right: -18%;
+    width: 60%;
+    height: 140%;
+    background: var(--fasce);
+    background-size: 160px 160px;
+    opacity: 0.05;
+    transform: rotate(14deg);
+    mask-image: linear-gradient(90deg, transparent, #000 40%);
+  }
+
+  .hero__griglia {
+    display: grid;
+    align-content: center;
+    gap: var(--s-5);
+    padding-block: var(--s-5) var(--s-7);
+  }
+  @media (min-width: 60em) {
+    .hero__griglia {
+      grid-template-columns: 1.25fr 1fr;
+      align-items: center;
+    }
+    .hero__conchiglia {
+      order: 2;
+    }
+  }
+
+  /* — Conchiglia che si disegna — */
+  .hero__conchiglia {
+    justify-self: center;
+    width: clamp(9rem, 42vw, 30rem);
+    filter: drop-shadow(0 30px 60px rgb(0 0 0 / 0.5));
+  }
+  @media (min-width: 60em) {
+    .hero__conchiglia {
+      width: min(100%, 30rem);
+    }
+  }
+  .hero__conchiglia :global(svg) {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .hero__conchiglia :global(.sf-contorno),
+  .hero__conchiglia :global(.sf-costole) {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: disegna 1.7s 0.2s var(--ease-morbido) forwards;
+  }
+  .hero__conchiglia :global(.sf-costole) {
+    animation-delay: 0.9s;
+    animation-duration: 1.1s;
+  }
+  .hero__conchiglia :global(.sf-facce path) {
+    opacity: 0;
+    transform-origin: 50px 90px;
+    transform: scale(0.6);
+    animation: apri 0.8s var(--ease-colpo) forwards;
+  }
+  .hero__conchiglia :global(.sf-facce path:nth-child(1)) { animation-delay: 1.5s; }
+  .hero__conchiglia :global(.sf-facce path:nth-child(2)) { animation-delay: 1.58s; }
+  .hero__conchiglia :global(.sf-facce path:nth-child(3)) { animation-delay: 1.66s; }
+  .hero__conchiglia :global(.sf-facce path:nth-child(4)) { animation-delay: 1.74s; }
+  .hero__conchiglia :global(.sf-facce path:nth-child(5)) { animation-delay: 1.82s; }
+  .hero__conchiglia :global(.sf-facce path:nth-child(6)) { animation-delay: 1.9s; }
+  .hero__conchiglia :global(.sf-nodo) {
+    opacity: 0;
+    transform-origin: 50px 90px;
+    animation: colpo 0.6s 2.25s var(--ease-colpo) forwards;
+  }
+  @keyframes disegna {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes apri {
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes colpo {
+    0% {
+      opacity: 0;
+      transform: scale(2.4);
+    }
+    60% {
+      opacity: 1;
+      transform: scale(0.9);
+    }
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* — Testo — */
+  .hero__occhiello {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--oro);
+    animation: sfuma 0.8s 0.4s both;
+  }
+  .hero__occhiello i {
+    width: 2rem;
+    height: 3px;
+    background: var(--rosso);
+  }
+  .hero__titolo {
+    margin-top: var(--s-4);
+    font-size: clamp(4.2rem, 1rem + 16vw, 12.5rem);
+    line-height: 0.84;
+    letter-spacing: -0.005em;
+  }
+  .hero__riga {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.04em;
+  }
+  .hero__riga > span {
+    display: block;
+    animation: sale 1s var(--ease-colpo) both;
+    animation-delay: 0.5s;
+  }
+  .hero__riga--contorno > span {
+    color: transparent;
+    -webkit-text-stroke: max(2px, 0.022em) var(--oro);
+    animation-delay: 0.62s;
+  }
+  @keyframes sale {
+    from {
+      transform: translateY(105%);
+    }
+  }
+  @keyframes sfuma {
+    from {
+      opacity: 0;
+    }
+  }
+  .hero__motto {
+    margin-top: var(--s-5);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem);
+    line-height: 1.1;
+    animation: sfuma 1s 1s both;
+  }
+  .hero__sotto {
+    margin-top: var(--s-3);
+    max-width: 30em;
+    color: var(--avorio-80);
+    animation: sfuma 1s 1.15s both;
+  }
+  .hero__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+    margin-top: var(--s-6);
+    animation: sfuma 1s 1.3s both;
+  }
+
+  /* — Piede della hero — */
+  .hero__piede {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    padding-bottom: calc(var(--s-6) + 2.5rem);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--avorio-60);
+  }
+  .hero__scorri {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .hero__scorri i {
+    position: relative;
+    width: 3rem;
+    height: 1px;
+    background: var(--avorio-15);
+    overflow: hidden;
+  }
+  .hero__scorri i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--oro);
+    animation: scorri 2.2s ease-in-out infinite;
+  }
+  @keyframes scorri {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero__conchiglia :global(.sf-contorno),
+    .hero__conchiglia :global(.sf-costole) {
+      stroke-dashoffset: 0;
+    }
+    .hero__conchiglia :global(.sf-facce path),
+    .hero__conchiglia :global(.sf-nodo) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

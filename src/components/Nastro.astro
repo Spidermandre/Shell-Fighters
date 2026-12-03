@@ -1,0 +1,94 @@
+---
+/** Nastro inclinato a scorrimento, come una bandiera tesa tra due sezioni. */
+interface Props {
+  voci?: string[];
+  variante?: 'oro' | 'rosso';
+}
+const { voci = ['MMA', 'Kickboxing', 'Muay Thai', 'Boxe', 'Siena', 'Nicchio'], variante = 'oro' } = Astro.props;
+const giro = [...voci, ...voci];
+---
+<div class="nastro-avvolgi" aria-hidden="true"><div class:list={['nastro', `nastro--${variante}`]}>
+  <div class="nastro__binario">
+    {[0, 1].map(() => (
+      <ul class="nastro__lista">
+        {giro.map((v) => <li>{v}<span class="nastro__stella">✦</span></li>)}
+      </ul>
+    ))}
+  </div>
+</div></div>
+
+<style>
+  .nastro-avvolgi {
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+    padding-block: 2.5rem;
+    margin-block: -4.1rem;
+    pointer-events: none;
+  }
+  .nastro {
+    position: relative;
+    margin-inline: -2%;
+    padding-block: 0.9rem;
+    background: var(--oro);
+    color: var(--blu-notte);
+    transform: rotate(-2deg);
+    overflow: hidden;
+    box-shadow: 0 14px 40px rgb(0 0 0 / 0.35);
+  }
+  .nastro::before,
+  .nastro::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--fasce);
+    background-size: 40px 40px;
+  }
+  .nastro::before {
+    top: 0;
+  }
+  .nastro::after {
+    bottom: 0;
+  }
+  .nastro--rosso {
+    background: var(--rosso);
+    color: var(--avorio);
+    transform: rotate(1.5deg);
+  }
+  .nastro__binario {
+    display: flex;
+    width: max-content;
+    animation: scorre 38s linear infinite;
+  }
+  .nastro__lista {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nastro__lista li {
+    display: flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1rem + 2vw, 2.4rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    line-height: 1.1;
+  }
+  .nastro__stella {
+    margin-inline: 0.7em;
+    font-size: 0.6em;
+    color: var(--rosso);
+  }
+  .nastro--rosso .nastro__stella {
+    color: var(--oro);
+  }
+  @keyframes scorre {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

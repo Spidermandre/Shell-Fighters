@@ -1,0 +1,151 @@
+---
+import { Picture } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { url, dataIt } from '../lib/url';
+
+interface Props {
+  evento: CollectionEntry<'eventi'>;
+  livelloTitolo?: 'h2' | 'h3';
+}
+const { evento, livelloTitolo = 'h3' } = Astro.props;
+const { titolo, data, tipo, descrizione, immagine, segnaposto } = evento.data;
+const H = livelloTitolo;
+const giorno = data.toLocaleDateString('it-IT', { day: '2-digit', timeZone: 'Europe/Rome' });
+const mese = data.toLocaleDateString('it-IT', { month: 'short', timeZone: 'Europe/Rome' }).replace('.', '');
+---
+<article class="ecard">
+  <div class="ecard__foto duotone">
+    <Picture src={immagine} alt="" widths={[480, 800]} sizes="(min-width: 64em) 33vw, (min-width: 40em) 50vw, 100vw" formats={['avif', 'webp']} loading="lazy" />
+    <div class="ecard__data" aria-hidden="true"><b>{giorno}</b><span>{mese}</span></div>
+  </div>
+  <div class="ecard__corpo">
+    <p class="ecard__meta">
+      <span class:list={['ecard__tipo', `ecard__tipo--${tipo}`]}>{tipo === 'evento' ? 'Evento' : 'News'}</span>
+      <time datetime={data.toISOString().slice(0, 10)}>{dataIt(data)}</time>
+      {segnaposto && <span class="ecard__segnaposto">Esempio</span>}
+    </p>
+    <H class="ecard__titolo"><a href={url(`/eventi/${evento.id}/`)}>{titolo}</a></H>
+    <p class="ecard__desc">{descrizione}</p>
+  </div>
+</article>
+
+<style>
+  .ecard {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    background: var(--avorio);
+    color: var(--blu-notte);
+    transition:
+      transform 0.5s var(--ease-colpo),
+      box-shadow 0.5s;
+  }
+  .ecard__foto {
+    aspect-ratio: 16 / 10;
+  }
+  .ecard__foto :global(img) {
+    aspect-ratio: 16 / 10;
+  }
+  .ecard__data {
+    position: absolute;
+    left: var(--s-4);
+    bottom: calc(-1 * var(--s-5));
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 4.2rem;
+    padding: 0.5rem 0 0.4rem;
+    background: var(--rosso);
+    color: #fff;
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .ecard__foto {
+    overflow: visible;
+  }
+  .ecard__foto :global(picture) {
+    display: block;
+    overflow: hidden;
+    height: 100%;
+  }
+  .ecard__data b {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 2rem;
+  }
+  .ecard__data span {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.14em;
+  }
+  .ecard__corpo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding: calc(var(--s-6) + var(--s-2)) var(--s-5) var(--s-6);
+  }
+  .ecard__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--s-3);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #3c4660;
+  }
+  .ecard__tipo {
+    padding: 0.25em 0.6em;
+    background: var(--blu-notte);
+    color: var(--oro);
+    letter-spacing: 0.16em;
+  }
+  .ecard__tipo--news {
+    background: var(--blu-nicchio);
+    color: #fff;
+  }
+  .ecard__segnaposto {
+    padding: 0.2em 0.5em;
+    border: 1px dashed currentColor;
+  }
+  .ecard__titolo {
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 1.9rem);
+    line-height: 1;
+  }
+  .ecard__titolo a {
+    text-decoration: none;
+  }
+  .ecard__titolo a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+  .ecard__titolo a:focus-visible {
+    outline: none;
+  }
+  .ecard:has(a:focus-visible) {
+    outline: 3px solid var(--oro);
+    outline-offset: 3px;
+  }
+  .ecard__desc {
+    font-size: var(--t-s);
+    color: #3c4660;
+  }
+  @media (hover: hover) {
+    .ecard:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 50px rgb(0 0 0 / 0.4);
+    }
+    .ecard:hover .ecard__foto :global(img) {
+      transform: scale(1.06);
+    }
+    .ecard:hover .ecard__titolo {
+      text-decoration: underline;
+      text-decoration-color: var(--rosso);
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+  }
+</style>

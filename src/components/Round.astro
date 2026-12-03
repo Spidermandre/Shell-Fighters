@@ -1,0 +1,91 @@
+---
+/** Intestazione di sezione stile "ROUND 01 — Titolo", con numero gigante in contorno. */
+interface Props {
+  numero: string;
+  occhiello: string;
+  titolo: string;
+  id?: string;
+  livello?: 'h1' | 'h2';
+  allineamento?: 'sinistra' | 'centro';
+}
+const { numero, occhiello, titolo, id, livello = 'h2', allineamento = 'sinistra' } = Astro.props;
+const Tag = livello;
+---
+<header class:list={['round', `round--${allineamento}`]} data-rivela>
+  <span class="round__numero" aria-hidden="true">{numero}</span>
+  <p class="round__etichetta">
+    <span class="round__round">Round {numero}</span>
+    <span class="round__sep" aria-hidden="true"></span>
+    <span>{occhiello}</span>
+  </p>
+  <Tag class="round__titolo" id={id} set:html={titolo} />
+  <slot />
+</header>
+
+<style>
+  .round {
+    position: relative;
+    margin-bottom: var(--s-7);
+    isolation: isolate;
+  }
+  .round--centro {
+    text-align: center;
+    display: grid;
+    justify-items: center;
+  }
+  .round__numero {
+    position: absolute;
+    z-index: -1;
+    top: -0.3em;
+    left: -0.06em;
+    font-family: var(--font-display);
+    font-size: var(--t-mostro);
+    line-height: 0.8;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--avorio-15);
+    user-select: none;
+  }
+  :global(.sezione--chiara) .round__numero {
+    -webkit-text-stroke-color: rgb(7 26 61 / 0.12);
+  }
+  .round--centro .round__numero {
+    left: 50%;
+    translate: -50% 0;
+  }
+  .round__etichetta {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+    margin-bottom: var(--s-4);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  .round__round {
+    padding: 0.35em 0.7em 0.3em;
+    background: var(--rosso);
+    color: #fff;
+    letter-spacing: 0.18em;
+  }
+  .round__sep {
+    width: 2rem;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .round__titolo {
+    font-size: var(--t-2xl);
+    max-width: 16ch;
+  }
+  .round--centro .round__titolo {
+    max-width: 20ch;
+  }
+  .round__titolo :global(em) {
+    font-style: normal;
+    color: var(--accento);
+  }
+  :global(.sezione--chiara) .round__titolo :global(em) {
+    color: var(--blu-nicchio);
+  }
+</style>

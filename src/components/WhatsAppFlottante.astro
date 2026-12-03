@@ -1,0 +1,64 @@
+---
+import Icona from './Icona.astro';
+import { linkWhatsApp } from '../config/site';
+---
+<a class="wa-flottante" href={linkWhatsApp()} target="_blank" rel="noopener">
+  <Icona nome="whatsapp" />
+  <span class="wa-flottante__testo">Scrivici su WhatsApp</span>
+  <span class="sr-only"> (si apre in una nuova scheda)</span>
+</a>
+
+<style>
+  .wa-flottante {
+    position: fixed;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 3.5rem;
+    min-width: 3.5rem;
+    padding: 0 0.95rem;
+    border-radius: 999px;
+    background: #25d366;
+    color: #062b16;
+    font-weight: 700;
+    font-size: var(--t-s);
+    text-decoration: none;
+    box-shadow:
+      0 10px 30px rgb(0 0 0 / 0.35),
+      0 0 0 3px rgb(7 26 61 / 0.6);
+    transition:
+      gap var(--durata) var(--ease-colpo),
+      transform var(--durata) var(--ease-colpo);
+  }
+  .wa-flottante :global(svg) {
+    width: 1.65rem;
+    height: 1.65rem;
+    flex: none;
+  }
+  .wa-flottante__testo {
+    max-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    transition: max-width 0.45s var(--ease-colpo);
+  }
+  .wa-flottante:hover,
+  .wa-flottante:focus-visible {
+    gap: 0.6rem;
+    transform: translateY(-2px);
+  }
+  .wa-flottante:hover .wa-flottante__testo,
+  .wa-flottante:focus-visible .wa-flottante__testo {
+    max-width: 14rem;
+  }
+  .wa-flottante:focus-visible {
+    outline-color: var(--avorio);
+  }
+  @media print {
+    .wa-flottante {
+      display: none;
+    }
+  }
+</style>

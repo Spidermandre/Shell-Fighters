@@ -1,0 +1,79 @@
+/*
+ * DESIGN TOKEN — Shell Fighters
+ * Unica fonte di verità per colori, font, spazi e animazioni.
+ * Contrasti verificati (WCAG 2.1 AA): vedi CLAUDE.md, sezione "Design token".
+ */
+:root {
+  /* — Colori del Nicchio — */
+  --blu-notte: #071a3d;
+  --blu-abisso: #040e24;
+  --blu-nicchio: #0b3a8c;
+  --blu-chiaro: #174ba6;
+  --oro: #f2c230;
+  --oro-scuro: #c99a12;
+  --rosso: #c8102e;
+  --rosso-acceso: #e0203f;
+  --nero: #0a0a0f;
+  --avorio: #f5f0e6;
+  --avorio-80: rgb(245 240 230 / 0.8);
+  --avorio-60: rgb(245 240 230 / 0.66); /* testo secondario su blu notte: 7.1:1 */
+  --avorio-15: rgb(245 240 230 / 0.15);
+  --avorio-08: rgb(245 240 230 / 0.08);
+
+  /* — Ruoli — */
+  --sfondo: var(--blu-notte);
+  --testo: var(--avorio);
+  --testo-tenue: var(--avorio-60);
+  --accento: var(--oro);
+  --bordo: var(--avorio-15);
+  --focus: var(--oro);
+
+  /* — Tipografia — */
+  --font-display: 'Anton', Impact, 'Arial Narrow Bold', sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-testo: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --t-xs: 0.8125rem;
+  --t-s: 0.9375rem;
+  --t-m: 1.0625rem;
+  --t-l: clamp(1.2rem, 1rem + 0.8vw, 1.5rem);
+  --t-xl: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem);
+  --t-2xl: clamp(2.4rem, 1.6rem + 4vw, 4.75rem);
+  --t-3xl: clamp(3.2rem, 1.8rem + 7vw, 8rem);
+  --t-mostro: clamp(4.5rem, 2rem + 14vw, 15rem);
+
+  /* — Spazi e misure — */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: clamp(4rem, 3rem + 6vw, 8rem);
+  --larghezza: 76rem;
+  --margine: clamp(1.1rem, 0.6rem + 2.5vw, 2.5rem);
+  --raggio: 2px;
+  --header-h: 4.25rem;
+
+  /* — Movimento — */
+  --ease-colpo: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --ease-morbido: cubic-bezier(0.4, 0, 0.2, 1);
+  --durata: 0.35s;
+
+  /* — Motivi — */
+  --fasce: repeating-linear-gradient(
+    -45deg,
+    var(--oro) 0 14px,
+    var(--blu-nicchio) 14px 28px,
+    var(--rosso) 28px 42px,
+    var(--blu-nicchio) 42px 56px
+  );
+}
+
+@media (min-width: 64em) {
+  :root {
+    --header-h: 5rem;
+  }
+}

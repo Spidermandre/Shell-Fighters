@@ -1,0 +1,234 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import ModuloIscrizione from '../components/ModuloIscrizione.astro';
+import Icona from '../components/Icona.astro';
+import Logo from '../components/Logo.astro';
+import { SITE, linkWhatsApp } from '../config/site';
+
+const { lat, lon } = SITE.palestra;
+const d = 0.004;
+const mappa = `https://www.openstreetmap.org/export/embed.html?bbox=${lon - d * 1.6},${lat - d},${lon + d * 1.6},${lat + d}&layer=mapnik&marker=${lat},${lon}`;
+const mappaGrande = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`;
+const indirizzo = `${SITE.palestra.via}, ${SITE.palestra.cap} ${SITE.palestra.citta} (${SITE.palestra.provincia})`;
+---
+<Pagina
+  titolo="Iscrizioni e contatti"
+  descrizione="Richiedi l'iscrizione a Shell Fighters: modulo rapido via WhatsApp, riservato ai contradaioli del Nicchio. Contatti, indirizzo e mappa."
+  occhiello="Iscrizioni e contatti"
+  titoloGrande="Sali <em>sul ring</em>"
+  sottotitolo="Compila la richiesta: si apre WhatsApp con il messaggio già pronto. Poi ti ricontattiamo noi per tutto il resto, prezzi compresi."
+>
+  <section class="sezione sezione--chiara iscr" aria-labelledby="t-modulo">
+    <div class="contenitore iscr__griglia">
+      <aside class="iscr__info" aria-labelledby="t-riservato">
+        <div class="riservato">
+          <span class="riservato__bollo" aria-hidden="true"><Logo variante="icona" /></span>
+          <h2 id="t-riservato" class="riservato__titolo">Riservato ai contradaioli del Nicchio</h2>
+          <p>Shell Fighters è una società sportiva chiusa: possono iscriversi solo i contradaioli del Nicchio, dai {SITE.etaMinima} anni in su. Non ci sono corsi per bambini.</p>
+          <p>Dopo la richiesta <strong>ti ricontattiamo noi</strong> per conoscerci, verificare l’appartenenza alla Contrada e darti informazioni su quote, orari e attrezzatura.</p>
+        </div>
+        <ul class="passi" role="list">
+          <li><b>1</b> Compili il modulo</li>
+          <li><b>2</b> Invii il messaggio su WhatsApp</li>
+          <li><b>3</b> Ti ricontattiamo</li>
+        </ul>
+        <p class="iscr__prezzi">Prezzi e quote? <strong>Contattaci per info.</strong></p>
+      </aside>
+
+      <div class="iscr__modulo">
+        <h2 id="t-modulo" class="iscr__titolo">Richiesta di iscrizione</h2>
+        <ModuloIscrizione />
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione contatti" aria-labelledby="t-contatti">
+    <div class="contenitore contatti__griglia">
+      <div>
+        <p class="occhiello">Dove siamo</p>
+        <h2 id="t-contatti" class="contatti__titolo">Ci trovi <em>qui</em></h2>
+        <ul class="contatti__lista" role="list">
+          <li>
+            <Icona nome="pin" />
+            <span><strong>{SITE.palestra.nome}</strong><br />{indirizzo}</span>
+          </li>
+          <li>
+            <Icona nome="mail" />
+            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          </li>
+          <li>
+            <Icona nome="telefono" />
+            <a href={`tel:+${SITE.whatsapp}`}>{SITE.telefonoLeggibile}</a>
+          </li>
+        </ul>
+        <a class="btn btn--whatsapp" href={linkWhatsApp()} target="_blank" rel="noopener">
+          <Icona nome="whatsapp" /> Scrivici su WhatsApp<span class="sr-only"> (si apre in una nuova scheda)</span>
+        </a>
+      </div>
+      <div class="mappa">
+        <iframe
+          title={`Mappa: ${indirizzo}`}
+          src={mappa}
+          loading="lazy"
+          referrerpolicy="no-referrer"
+          width="800"
+          height="520"></iframe>
+        <a class="mappa__link" href={mappaGrande} target="_blank" rel="noopener">Apri la mappa ingrandita<span class="sr-only"> su OpenStreetMap (si apre in una nuova scheda)</span></a>
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .iscr__griglia {
+    display: grid;
+    gap: var(--s-7);
+  }
+  @media (min-width: 62em) {
+    .iscr__griglia {
+      grid-template-columns: 1fr 1.6fr;
+      align-items: start;
+    }
+    .iscr__info {
+      position: sticky;
+      top: calc(var(--header-h) + var(--s-5));
+    }
+  }
+  .riservato {
+    position: relative;
+    padding: var(--s-6) var(--s-5) var(--s-5);
+    background: var(--blu-notte);
+    color: var(--avorio);
+    border-top: 8px solid transparent;
+    border-image: var(--fasce) 8;
+  }
+  .riservato__bollo {
+    position: absolute;
+    top: calc(-1 * var(--s-5));
+    right: var(--s-5);
+    display: grid;
+    place-items: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.55rem;
+    border-radius: 50%;
+    background: var(--blu-abisso);
+    border: 2px solid var(--oro);
+    box-shadow: 0 8px 20px rgb(0 0 0 / 0.3);
+  }
+  .riservato__titolo {
+    font-size: var(--t-xl);
+    margin-bottom: var(--s-4);
+    color: var(--oro);
+    max-width: 14ch;
+  }
+  .riservato p + p {
+    margin-top: var(--s-3);
+  }
+  .riservato p {
+    color: var(--avorio-80);
+  }
+  .riservato strong {
+    color: var(--avorio);
+  }
+  .passi {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--s-5);
+    display: grid;
+    gap: var(--s-2);
+    font-weight: 600;
+  }
+  .passi li {
+    display: flex;
+    align-items: center;
+    gap: var(--s-3);
+  }
+  .passi b {
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    background: var(--rosso);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 400;
+  }
+  .iscr__prezzi {
+    margin-top: var(--s-5);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--t-l);
+  }
+  .iscr__prezzi strong {
+    font-family: var(--font-testo);
+    font-style: normal;
+    font-size: var(--t-m);
+  }
+  .iscr__titolo {
+    font-size: var(--t-2xl);
+    margin-bottom: var(--s-5);
+  }
+  .contatti__griglia {
+    display: grid;
+    gap: var(--s-7);
+  }
+  @media (min-width: 60em) {
+    .contatti__griglia {
+      grid-template-columns: 1fr 1.4fr;
+      align-items: center;
+    }
+  }
+  .contatti__titolo {
+    margin: var(--s-3) 0 var(--s-5);
+    font-size: var(--t-2xl);
+  }
+  .contatti__titolo em {
+    font-style: normal;
+    color: var(--oro);
+  }
+  .contatti__lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4);
+    margin-bottom: var(--s-6);
+  }
+  .contatti__lista li {
+    display: flex;
+    gap: var(--s-3);
+    align-items: start;
+  }
+  .contatti__lista :global(svg) {
+    flex: none;
+    width: 1.4rem;
+    height: 1.4rem;
+    color: var(--oro);
+    margin-top: 0.15em;
+  }
+  .contatti__lista a {
+    overflow-wrap: anywhere;
+  }
+  .mappa {
+    position: relative;
+    padding: 10px;
+    background: var(--fasce);
+  }
+  .mappa iframe {
+    display: block;
+    width: 100%;
+    height: clamp(18rem, 45vw, 30rem);
+    border: 0;
+    filter: grayscale(0.4) contrast(1.05);
+  }
+  .mappa__link {
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    padding: 0.5em 0.9em;
+    background: var(--blu-notte);
+    color: var(--avorio);
+    font-size: var(--t-s);
+    font-weight: 600;
+  }
+</style>

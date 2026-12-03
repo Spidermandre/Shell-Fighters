@@ -1,0 +1,177 @@
+---
+import { Picture } from 'astro:assets';
+import Icona from './Icona.astro';
+import type { Disciplina } from '../data/discipline';
+import { url } from '../lib/url';
+
+interface Props {
+  d: Disciplina;
+  livelloTitolo?: 'h2' | 'h3';
+}
+const { d, livelloTitolo = 'h3' } = Astro.props;
+const H = livelloTitolo;
+---
+<article class="dcard">
+  <div class="dcard__foto duotone">
+    <Picture src={d.foto} alt="" widths={[480, 760, 1000]} sizes="(min-width: 64em) 25vw, (min-width: 40em) 50vw, 100vw" formats={['avif', 'webp']} loading="lazy" />
+  </div>
+  <span class="dcard__numero" aria-hidden="true">{d.numero}</span>
+  <div class="dcard__corpo">
+    <H class="dcard__nome">
+      <a href={url(`/discipline/${d.slug}/`)}>{d.nome}</a>
+    </H>
+    <p class="dcard__claim">{d.claim}</p>
+    <p class="dcard__breve">{d.breve}</p>
+    <ul class="dcard__armi" role="list" aria-label="Tecniche principali">
+      {d.armi.slice(0, 3).map((a) => <li>{a}</li>)}
+    </ul>
+    <span class="dcard__vai" aria-hidden="true">Scopri <Icona nome="freccia" /></span>
+  </div>
+  <span class="dcard__fascia" aria-hidden="true"></span>
+</article>
+
+<style>
+  .dcard {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-height: 100%;
+    background: var(--blu-abisso);
+    border: 1px solid var(--avorio-08);
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform 0.5s var(--ease-colpo),
+      border-color 0.4s,
+      box-shadow 0.5s;
+  }
+  .dcard__foto {
+    aspect-ratio: 4 / 3;
+  }
+  .dcard__foto :global(img) {
+    aspect-ratio: 4 / 3;
+  }
+  .dcard__numero {
+    position: absolute;
+    top: 0.1em;
+    right: 0.15em;
+    z-index: 2;
+    font-family: var(--font-display);
+    font-size: clamp(4.5rem, 3rem + 4vw, 6.5rem);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--avorio);
+    opacity: 0.85;
+    transition:
+      color 0.4s,
+      transform 0.5s var(--ease-colpo);
+  }
+  .dcard__corpo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-2);
+    padding: var(--s-5) var(--s-5) var(--s-6);
+  }
+  .dcard__nome {
+    font-size: clamp(2rem, 1.5rem + 1.5vw, 2.6rem);
+  }
+  .dcard__nome a {
+    text-decoration: none;
+  }
+  .dcard__nome a::after {
+    /* tutta la card è cliccabile */
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+  }
+  .dcard__nome a:focus-visible {
+    outline: none;
+  }
+  .dcard:has(a:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .dcard__claim {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.2;
+    color: var(--oro);
+  }
+  .dcard__breve {
+    color: var(--avorio-80);
+    font-size: var(--t-s);
+  }
+  .dcard__armi {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2);
+    list-style: none;
+    padding: 0;
+    margin-top: var(--s-2);
+  }
+  .dcard__armi li {
+    padding: 0.2em 0.6em;
+    border: 1px solid var(--avorio-15);
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .dcard__vai {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5em;
+    margin-top: auto;
+    padding-top: var(--s-4);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+  .dcard__vai :global(svg) {
+    width: 1.1em;
+    transition: transform 0.4s var(--ease-colpo);
+  }
+  .dcard__fascia {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 6px;
+    z-index: 2;
+    background: var(--fasce);
+    background-size: 40px 40px;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.6s var(--ease-colpo);
+  }
+
+  @media (hover: hover) {
+    .dcard:hover {
+      transform: translateY(-6px) rotate(-0.6deg);
+      border-color: rgb(242 194 48 / 0.5);
+      box-shadow: 0 30px 60px rgb(0 0 0 / 0.45);
+    }
+    .dcard:hover .dcard__fascia {
+      transform: scaleX(1);
+    }
+    .dcard:hover .dcard__foto :global(img) {
+      transform: scale(1.07);
+    }
+    .dcard:hover .dcard__foto::after {
+      opacity: 0.75;
+    }
+    .dcard:hover .dcard__numero {
+      color: var(--oro);
+      -webkit-text-stroke-color: var(--oro);
+      transform: translateY(-4px) scale(1.04);
+    }
+    .dcard:hover .dcard__vai :global(svg) {
+      transform: translateX(6px);
+    }
+  }
+</style>

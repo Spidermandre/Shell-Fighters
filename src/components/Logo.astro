@@ -1,0 +1,23 @@
+---
+/**
+ * Logo da src/assets/brand/logo.svg (file unico, facile da sostituire).
+ * variante="orizzontale": conchiglia + scritta; variante="icona": solo conchiglia.
+ */
+import sorgente from '../assets/brand/logo.svg?raw';
+
+interface Props {
+  variante?: 'orizzontale' | 'icona';
+  class?: string;
+  /** Se presente il logo è annunciato ai lettori di schermo con questo testo, altrimenti è decorativo. */
+  etichetta?: string;
+}
+const { variante = 'orizzontale', class: classe = '', etichetta } = Astro.props;
+
+let svg = sorgente.replace(/<!--[\s\S]*?-->/g, '').trim();
+if (variante === 'icona') {
+  svg = svg.replace(/viewBox="[^"]*"/, 'viewBox="0 0 100 100"').replace(/<g class="sf-scritta"[\s\S]*?<\/g>/, '');
+}
+const attr = etichetta ? `role="img" aria-label="${etichetta}"` : 'aria-hidden="true" focusable="false"';
+svg = svg.replace('<svg ', `<svg class="logo logo--${variante} ${classe}" ${attr} `);
+---
+<Fragment set:html={svg} />

@@ -1,0 +1,332 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Round from '../../components/Round.astro';
+import Icona from '../../components/Icona.astro';
+import Nastro from '../../components/Nastro.astro';
+import { DISCIPLINE, type Disciplina } from '../../data/discipline';
+import { lezioniDi } from '../../lib/orari';
+import { SITE } from '../../config/site';
+import { url } from '../../lib/url';
+
+export function getStaticPaths() {
+  return DISCIPLINE.map((d) => ({ params: { slug: d.slug }, props: { d } }));
+}
+const { d } = Astro.props as { d: Disciplina };
+const lezioni = lezioniDi(d.slug);
+const i = DISCIPLINE.findIndex((x) => x.slug === d.slug);
+const prossima = DISCIPLINE[(i + 1) % DISCIPLINE.length];
+---
+<Base titolo={d.nome} descrizione={`${d.nome} a Siena con Shell Fighters: ${d.breve}`}>
+  <section class="dhero" aria-labelledby="titolo-pagina">
+    <div class="dhero__foto duotone" aria-hidden="true">
+      <Picture src={d.foto} alt="" widths={[800, 1200, 1600]} sizes="100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+    </div>
+    <div class="contenitore dhero__corpo">
+      <nav aria-label="Percorso" class="briciole">
+        <a href={url('/discipline/')}>Discipline</a> <span aria-hidden="true">/</span> <span aria-current="page">{d.nome}</span>
+      </nav>
+      <p class="dhero__numero" aria-hidden="true">{d.numero}</p>
+      <h1 id="titolo-pagina" class="dhero__titolo">{d.nome}</h1>
+      <p class="dhero__claim">{d.claim}</p>
+    </div>
+  </section>
+
+  <Nastro voci={d.armi} />
+
+  <section class="sezione" aria-labelledby="t-cose">
+    <div class="contenitore dcorpo">
+      <div>
+        <Round numero="01" occhiello="La disciplina" titolo={`${d.nome}, <em>da vicino</em>`} id="t-cose" />
+        <div class="dcorpo__testo" data-rivela>
+          {d.descrizione.map((p, n) => <p class={n === 0 ? 'lead' : ''}>{p}</p>)}
+        </div>
+      </div>
+      <aside class="adatta" aria-labelledby="t-adatta" data-rivela style="--ritardo:.1s">
+        <h2 id="t-adatta" class="adatta__titolo">A chi è adatta</h2>
+        <ul role="list">
+          {d.adatta.map((a) => <li>{a}</li>)}
+        </ul>
+        <p class="adatta__nota">Iscrizione riservata ai contradaioli del Nicchio, dai {SITE.etaMinima} anni in su. Niente corsi per bambini.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="sezione sezione--chiara" aria-labelledby="t-allenamento">
+    <div class="contenitore">
+      <Round numero="02" occhiello="In palestra" titolo="Cosa aspettarti <em>in allenamento</em>" id="t-allenamento" />
+      <ol class="fasi" role="list">
+        {d.allenamento.map((a, n) => (
+          <li data-rivela style={`--ritardo:${n * 0.06}s`}>
+            <span class="fasi__n">Fase {String(n + 1).padStart(2, '0')}</span>
+            <span class="fasi__t">{a}</span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="sezione" aria-labelledby="t-quando">
+    <div class="contenitore quando">
+      <div>
+        <Round numero="03" occhiello="Orari" titolo="Quando ci <em>alleniamo</em>" id="t-quando" />
+        <a class="link-freccia" href={url('/orari/')}>Tutti gli orari della settimana <Icona nome="freccia" /></a>
+      </div>
+      {lezioni.length > 0 ? (
+        <ul class="quando__lista" role="list" data-rivela>
+          {lezioni.map((l) => (
+            <li>
+              <span class="quando__giorno">{l.giorno}</span>
+              <span class="quando__ora">{l.inizio}–{l.fine}</span>
+              <span class="quando__livello">{l.livello}</span>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="lead">Orari in aggiornamento: scrivici per saperne di più.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="sezione sezione--abisso finale" aria-label="Iscriviti o scopri un'altra disciplina">
+    <div class="contenitore finale__griglia">
+      <div class="finale__cta" data-rivela>
+        <p class="occhiello">Pronto a iniziare?</p>
+        <p class="finale__titolo">Il tuo primo round di {d.nome}</p>
+        <a class="btn" href={url(`/iscrizioni/?disciplina=${d.slug}`)}>Compila il modulo <Icona nome="freccia" /></a>
+      </div>
+      <a class="finale__prossima" href={url(`/discipline/${prossima.slug}/`)} data-rivela style="--ritardo:.1s">
+        <span class="occhiello">Prossima disciplina</span>
+        <span class="finale__nome">{prossima.nome} <Icona nome="freccia" /></span>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .dhero {
+    position: relative;
+    min-height: min(88svh, 52rem);
+    display: grid;
+    align-items: end;
+    padding: calc(var(--header-h) + var(--s-7)) 0 var(--s-8);
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .dhero__foto {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .dhero__foto::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient(180deg, rgb(7 26 61 / 0.4), transparent 30%, rgb(7 26 61 / 0.92));
+  }
+  .briciole {
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--avorio-80);
+  }
+  .briciole a {
+    color: var(--oro);
+  }
+  .dhero__numero {
+    margin-top: var(--s-5);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--oro);
+  }
+  .dhero__titolo {
+    font-size: clamp(4.5rem, 2rem + 13vw, 13rem);
+    line-height: 0.82;
+    animation: alza 0.9s var(--ease-colpo) both;
+  }
+  .dhero__claim {
+    margin-top: var(--s-4);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--t-xl);
+    animation: alza 0.9s 0.1s var(--ease-colpo) both;
+  }
+  @keyframes alza {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+  .dcorpo {
+    display: grid;
+    gap: var(--s-7);
+  }
+  @media (min-width: 60em) {
+    .dcorpo {
+      grid-template-columns: 1.4fr 1fr;
+      align-items: start;
+    }
+  }
+  .dcorpo__testo > * + * {
+    margin-top: var(--s-4);
+  }
+  .dcorpo__testo p:not(.lead) {
+    color: var(--avorio-80);
+    max-width: 38em;
+  }
+  .adatta {
+    padding: var(--s-6) var(--s-5);
+    background: var(--blu-nicchio);
+    border-top: 6px solid var(--oro);
+  }
+  .adatta__titolo {
+    font-size: var(--t-xl);
+    margin-bottom: var(--s-4);
+  }
+  .adatta ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .adatta li {
+    display: flex;
+    gap: var(--s-3);
+  }
+  .adatta li::before {
+    content: '';
+    flex: none;
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-top: 0.45em;
+    background: var(--oro);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  .adatta__nota {
+    margin-top: var(--s-5);
+    padding-top: var(--s-4);
+    border-top: 1px solid var(--avorio-15);
+    font-size: var(--t-s);
+    color: var(--avorio-80);
+  }
+  .fasi {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0;
+    border-top: 2px solid var(--blu-notte);
+  }
+  .fasi li {
+    display: grid;
+    gap: var(--s-2);
+    padding: var(--s-5) 0;
+    border-bottom: 1px solid var(--bordo);
+  }
+  @media (min-width: 48em) {
+    .fasi li {
+      grid-template-columns: 10rem 1fr;
+      align-items: baseline;
+    }
+  }
+  .fasi__n {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rosso);
+  }
+  .fasi__t {
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .quando {
+    display: grid;
+    gap: var(--s-6);
+  }
+  @media (min-width: 60em) {
+    .quando {
+      grid-template-columns: 1fr 1.1fr;
+      align-items: start;
+    }
+  }
+  .quando__lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-3);
+  }
+  .quando__lista li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--s-1) var(--s-4);
+    padding: var(--s-4) var(--s-5);
+    background: var(--blu-abisso);
+    border-left: 4px solid var(--oro);
+  }
+  .quando__giorno {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    text-transform: uppercase;
+  }
+  .quando__ora {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--oro);
+    font-variant-numeric: tabular-nums;
+  }
+  .quando__livello {
+    grid-column: 1 / -1;
+    font-size: var(--t-s);
+    color: var(--testo-tenue);
+  }
+  .finale__griglia {
+    display: grid;
+    gap: var(--s-6);
+  }
+  @media (min-width: 52em) {
+    .finale__griglia {
+      grid-template-columns: 1.4fr 1fr;
+      align-items: stretch;
+    }
+  }
+  .finale__titolo {
+    margin: var(--s-3) 0 var(--s-5);
+    font-family: var(--font-display);
+    font-size: var(--t-2xl);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+  .finale__prossima {
+    display: grid;
+    align-content: end;
+    gap: var(--s-3);
+    padding: var(--s-6) var(--s-5);
+    border: 1px solid var(--bordo);
+    text-decoration: none;
+    transition:
+      background-color var(--durata),
+      border-color var(--durata);
+  }
+  .finale__prossima:hover {
+    background: var(--blu-nicchio);
+    border-color: var(--oro);
+  }
+  .finale__nome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-display);
+    font-size: var(--t-2xl);
+    text-transform: uppercase;
+    line-height: 1;
+  }
+  .finale__nome :global(svg) {
+    width: 0.6em;
+    height: 0.6em;
+    color: var(--oro);
+  }
+</style>

@@ -1,0 +1,51 @@
+{
+  "_istruzioni": "TODO: orari SEGNAPOSTO. Ogni lezione ha: inizio, fine (HH:MM), disciplina (mma | kickboxing | muay-thai | boxe), livello (testo libero). Lascia 'lezioni' vuoto per i giorni senza corsi.",
+  "aggiornato": "Stagione 2026/27",
+  "nota": "Gli orari possono cambiare durante la stagione e nei giorni del Palio. In caso di dubbio scrivici su WhatsApp.",
+  "giorni": [
+    {
+      "giorno": "Lunedì",
+      "lezioni": [
+        { "inizio": "19:00", "fine": "20:30", "disciplina": "kickboxing", "livello": "Tutti i livelli" },
+        { "inizio": "20:30", "fine": "22:00", "disciplina": "mma", "livello": "Intermedio e avanzato" }
+      ]
+    },
+    {
+      "giorno": "Martedì",
+      "lezioni": [
+        { "inizio": "19:00", "fine": "20:30", "disciplina": "boxe", "livello": "Tutti i livelli" },
+        { "inizio": "20:30", "fine": "22:00", "disciplina": "muay-thai", "livello": "Tutti i livelli" }
+      ]
+    },
+    {
+      "giorno": "Mercoledì",
+      "lezioni": [
+        { "inizio": "19:00", "fine": "20:30", "disciplina": "mma", "livello": "Principianti" },
+        { "inizio": "20:30", "fine": "22:00", "disciplina": "kickboxing", "livello": "Agonisti" }
+      ]
+    },
+    {
+      "giorno": "Giovedì",
+      "lezioni": [
+        { "inizio": "19:00", "fine": "20:30", "disciplina": "muay-thai", "livello": "Tutti i livelli" },
+        { "inizio": "20:30", "fine": "22:00", "disciplina": "boxe", "livello": "Sparring (avanzato)" }
+      ]
+    },
+    {
+      "giorno": "Venerdì",
+      "lezioni": [
+        { "inizio": "19:00", "fine": "20:30", "disciplina": "mma", "livello": "Tutti i livelli" }
+      ]
+    },
+    {
+      "giorno": "Sabato",
+      "lezioni": [
+        { "inizio": "10:00", "fine": "12:00", "disciplina": "mma", "livello": "Open mat (iscritti)" }
+      ]
+    },
+    {
+      "giorno": "Domenica",
+      "lezioni": []
+    }
+  ]
+}

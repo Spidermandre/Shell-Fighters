@@ -1,0 +1,125 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Icona from '../../components/Icona.astro';
+import { url, dataIt } from '../../lib/url';
+
+export async function getStaticPaths() {
+  const eventi = await getCollection('eventi', ({ data }) => !data.bozza);
+  return eventi.map((evento) => ({ params: { id: evento.id }, props: { evento } }));
+}
+const { evento } = Astro.props as { evento: CollectionEntry<'eventi'> };
+const { titolo, data, tipo, descrizione, immagine, alt, luogo, orario, segnaposto } = evento.data;
+const { Content } = await render(evento);
+const og = await getImage({ src: immagine, width: 1200, height: 630, format: 'jpg', fit: 'cover' });
+---
+<Base titolo={titolo} descrizione={descrizione} immagine={og.src} tipo="article">
+  <article>
+    <header class="ahero">
+      <div class="contenitore ahero__corpo">
+        <nav aria-label="Percorso" class="briciole">
+          <a href={url('/eventi/')}>Eventi e news</a> <span aria-hidden="true">/</span> <span aria-current="page">{tipo === 'evento' ? 'Evento' : 'News'}</span>
+        </nav>
+        <h1 class="ahero__titolo">{titolo}</h1>
+        <p class="ahero__desc">{descrizione}</p>
+        <dl class="ahero__meta">
+          <div><dt><Icona nome="calendario" /><span class="sr-only">Data</span></dt><dd><time datetime={data.toISOString().slice(0, 10)}>{dataIt(data)}</time></dd></div>
+          {orario && <div><dt><Icona nome="orologio" /><span class="sr-only">Orario</span></dt><dd>{orario}</dd></div>}
+          {luogo && <div><dt><Icona nome="pin" /><span class="sr-only">Luogo</span></dt><dd>{luogo}</dd></div>}
+        </dl>
+      </div>
+      <div class="contenitore">
+        <div class="ahero__foto duotone">
+          <Picture src={immagine} alt={alt} widths={[700, 1100, 1500]} sizes="(min-width: 76rem) 76rem, 100vw" formats={['avif', 'webp']} loading="eager" fetchpriority="high" />
+        </div>
+      </div>
+    </header>
+
+    <div class="contenitore corpo">
+      {segnaposto && <p class="avviso">Contenuto di esempio da sostituire.</p>}
+      <div class="prosa">
+        <Content />
+      </div>
+      <a class="link-freccia corpo__torna" href={url('/eventi/')}><Icona nome="prec" /> Tutti gli eventi</a>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .ahero {
+    padding-top: calc(var(--header-h) + var(--s-7));
+    background:
+      radial-gradient(ellipse 60% 70% at 90% 0%, rgb(23 75 166 / 0.7), transparent 70%),
+      var(--blu-notte);
+  }
+  .briciole {
+    font-size: var(--t-xs);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--avorio-80);
+  }
+  .briciole a {
+    color: var(--oro);
+  }
+  .ahero__titolo {
+    margin-top: var(--s-4);
+    font-size: var(--t-2xl);
+    max-width: 18ch;
+  }
+  .ahero__desc {
+    margin-top: var(--s-4);
+    max-width: 38em;
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--t-xl);
+    line-height: 1.2;
+    color: var(--avorio-80);
+  }
+  .ahero__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3) var(--s-6);
+    margin: var(--s-6) 0 var(--s-7);
+    font-weight: 600;
+  }
+  .ahero__meta div {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .ahero__meta dt {
+    color: var(--oro);
+  }
+  .ahero__meta :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+  .ahero__foto {
+    aspect-ratio: 16 / 8;
+    margin-bottom: calc(-1 * var(--s-8));
+    position: relative;
+    z-index: 1;
+  }
+  .corpo {
+    padding: calc(var(--s-8) + var(--s-7)) 0 var(--s-9);
+  }
+  .avviso {
+    display: inline-block;
+    margin-bottom: var(--s-5);
+    padding: 0.35em 0.8em;
+    border: 1px dashed var(--oro);
+    color: var(--oro);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .corpo__torna {
+    margin-top: var(--s-8);
+  }
+  .corpo__torna :global(svg) {
+    width: 1rem;
+  }
+</style>

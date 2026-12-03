@@ -1,0 +1,325 @@
+---
+import Pagina from '../layouts/Pagina.astro';
+import Icona from '../components/Icona.astro';
+import { ORARI } from '../lib/orari';
+import { DISCIPLINE, nomeDisciplina } from '../data/discipline';
+import { linkWhatsApp } from '../config/site';
+import { url } from '../lib/url';
+
+// Fasce orarie uniche (righe della tabella)
+const fasce = [...new Set(ORARI.giorni.flatMap((g) => g.lezioni.map((l) => `${l.inizio}–${l.fine}`)))].sort();
+const cella = (giorno: (typeof ORARI.giorni)[number], fascia: string) =>
+  giorno.lezioni.find((l) => `${l.inizio}–${l.fine}` === fascia);
+const abbrev = (g: string) => g.slice(0, 3);
+---
+<Pagina
+  titolo="Orari"
+  descrizione="Gli orari settimanali di MMA, Kickboxing, Muay Thai e Boxe di Shell Fighters a Siena."
+  occhiello="Round 03 · Orari"
+  titoloGrande="La settimana <em>sul tappeto</em>"
+  sottotitolo={`${ORARI.aggiornato}. ${ORARI.nota}`}
+>
+  <section class="sezione orari" aria-labelledby="t-tabella">
+    <div class="contenitore">
+      <h2 id="t-tabella" class="sr-only">Orario settimanale</h2>
+
+      <ul class="legenda" role="list" aria-label="Legenda discipline">
+        {DISCIPLINE.map((d) => (
+          <li><span class={`pallino pallino--${d.slug}`} aria-hidden="true"></span>{d.nome}</li>
+        ))}
+      </ul>
+
+      <!-- Desktop/tablet: tabella -->
+      <div class="tabella-avvolgi" data-rivela>
+        <table class="tabella">
+          <caption class="sr-only">Orario settimanale delle lezioni: righe per fascia oraria, colonne per giorno</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="sr-only">Fascia oraria</span></th>
+              {ORARI.giorni.map((g, i) => (
+                <th scope="col" data-giorno={i}>
+                  <abbr title={g.giorno}>{abbrev(g.giorno)}</abbr>
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {fasce.map((f) => (
+              <tr>
+                <th scope="row" class="tabella__ora">{f}</th>
+                {ORARI.giorni.map((g, i) => {
+                  const l = cella(g, f);
+                  return (
+                    <td data-giorno={i}>
+                      {l ? (
+                        <div class={`lezione lezione--${l.disciplina}`}>
+                          <span class="lezione__nome">{nomeDisciplina(l.disciplina)}</span>
+                          <span class="lezione__livello">{l.livello}</span>
+                        </div>
+                      ) : (
+                        <span class="vuoto" aria-label="Nessuna lezione">—</span>
+                      )}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile: schede per giorno -->
+      <ol class="schede" role="list">
+        {ORARI.giorni.map((g, i) => (
+          <li class="scheda" data-giorno={i}>
+            <h3 class="scheda__giorno">
+              {g.giorno} <span class="scheda__oggi" hidden>Oggi</span>
+            </h3>
+            {g.lezioni.length ? (
+              <ul role="list" class="scheda__lezioni">
+                {g.lezioni.map((l) => (
+                  <li class={`lezione lezione--${l.disciplina}`}>
+                    <span class="lezione__ora">{l.inizio}–{l.fine}</span>
+                    <span class="lezione__nome">{nomeDisciplina(l.disciplina)}</span>
+                    <span class="lezione__livello">{l.livello}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p class="scheda__riposo">Riposo. Anche i campioni recuperano.</p>
+            )}
+          </li>
+        ))}
+      </ol>
+
+      <div class="orari__piede">
+        <p>Dubbi su livello o disciplina? Chiedi a noi prima di venire.</p>
+        <div class="orari__azioni">
+          <a class="btn" href={url('/iscrizioni/')}>Richiedi l’iscrizione <Icona nome="freccia" /></a>
+          <a class="btn btn--whatsapp" href={linkWhatsApp('Ciao! Avrei una domanda sugli orari.')} target="_blank" rel="noopener">
+            <Icona nome="whatsapp" /> Chiedi su WhatsApp<span class="sr-only"> (si apre in una nuova scheda)</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Pagina>
+
+<script>
+  // Evidenzia il giorno di oggi (lunedì = 0)
+  const oggi = (new Date().getDay() + 6) % 7;
+  document.querySelectorAll<HTMLElement>(`[data-giorno="${oggi}"]`).forEach((el) => el.classList.add('oggi'));
+  document.querySelector<HTMLElement>(`.scheda[data-giorno="${oggi}"] .scheda__oggi`)?.removeAttribute('hidden');
+</script>
+
+<style>
+  .legenda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    list-style: none;
+    padding: 0;
+    margin-bottom: var(--s-6);
+    font-size: var(--t-s);
+    font-weight: 600;
+  }
+  .legenda li {
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+  }
+  .pallino {
+    width: 0.9rem;
+    height: 0.9rem;
+    background: var(--c);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  .pallino--mma,
+  .lezione--mma {
+    --c: var(--rosso-acceso);
+  }
+  .pallino--kickboxing,
+  .lezione--kickboxing {
+    --c: var(--oro);
+  }
+  .pallino--muay-thai,
+  .lezione--muay-thai {
+    --c: #4f86e8;
+  }
+  .pallino--boxe,
+  .lezione--boxe {
+    --c: var(--avorio);
+  }
+
+  /* — Tabella (da 48em) — */
+  .tabella-avvolgi {
+    display: none;
+  }
+  @media (min-width: 48em) {
+    .tabella-avvolgi {
+      display: block;
+      overflow-x: auto;
+    }
+    .schede {
+      display: none;
+    }
+  }
+  .tabella {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 4px;
+    table-layout: fixed;
+  }
+  .tabella th[scope='col'] {
+    padding: var(--s-3) var(--s-2);
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    text-align: left;
+    border-bottom: 3px solid var(--avorio-15);
+  }
+  .tabella th[scope='col']:first-child {
+    width: 7.5rem;
+    border: 0;
+  }
+  .tabella abbr {
+    text-decoration: none;
+  }
+  .tabella th.oggi {
+    color: var(--oro);
+    border-color: var(--oro);
+  }
+  .tabella td.oggi {
+    background: rgb(242 194 48 / 0.06);
+  }
+  .tabella__ora {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-size: 1.15rem;
+    color: var(--oro);
+    text-align: left;
+    vertical-align: top;
+    padding: var(--s-3) var(--s-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .tabella td {
+    vertical-align: top;
+    height: 5.5rem;
+  }
+  .lezione {
+    position: relative;
+    display: grid;
+    gap: 0.15rem;
+    height: 100%;
+    padding: var(--s-3);
+    background: var(--blu-abisso);
+    border-top: 4px solid var(--c);
+    transition:
+      transform 0.3s var(--ease-colpo),
+      background-color 0.3s;
+  }
+  .lezione:hover {
+    background: var(--blu-nicchio);
+    transform: translateY(-2px);
+  }
+  .lezione__nome {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    line-height: 1.05;
+    text-transform: uppercase;
+  }
+  .lezione__livello {
+    font-size: var(--t-xs);
+    color: var(--testo-tenue);
+    line-height: 1.35;
+  }
+  .vuoto {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    color: var(--avorio-15);
+  }
+
+  /* — Schede (mobile) — */
+  .schede {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-4);
+  }
+  .scheda {
+    padding: var(--s-4);
+    background: var(--blu-abisso);
+    border: 1px solid var(--avorio-08);
+  }
+  .scheda.oggi {
+    border-color: var(--oro);
+    box-shadow: inset 4px 0 0 var(--oro);
+  }
+  .scheda__giorno {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 1.8rem;
+    margin-bottom: var(--s-3);
+  }
+  .scheda__oggi {
+    padding: 0.3em 0.6em;
+    background: var(--oro);
+    color: var(--blu-notte);
+    font-family: var(--font-testo);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+  .scheda__lezioni {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .scheda .lezione {
+    grid-template-columns: auto 1fr;
+    gap: 0.1rem var(--s-4);
+    background: var(--blu-notte);
+    border-top: 0;
+    border-left: 4px solid var(--c);
+  }
+  .scheda .lezione__ora {
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--oro);
+    font-variant-numeric: tabular-nums;
+    align-self: center;
+  }
+  .scheda__riposo {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--t-l);
+    color: var(--testo-tenue);
+  }
+  .orari__piede {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-5);
+    margin-top: var(--s-8);
+    padding-top: var(--s-6);
+    border-top: 1px solid var(--bordo);
+  }
+  .orari__piede p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--t-xl);
+    max-width: 22ch;
+    line-height: 1.15;
+  }
+  .orari__azioni {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-3);
+  }
+</style>

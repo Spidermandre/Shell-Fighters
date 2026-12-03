@@ -1,0 +1,101 @@
+---
+import '@fontsource/anton/latin-400.css';
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource/cormorant-garamond/latin-500-italic.css';
+import '@fontsource/cormorant-garamond/latin-600.css';
+import '../styles/global.css';
+import antonWoff2 from '@fontsource/anton/files/anton-latin-400-normal.woff2?url';
+import archivoWoff2 from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import WhatsAppFlottante from '../components/WhatsAppFlottante.astro';
+import { SITE } from '../config/site';
+import { url } from '../lib/url';
+
+interface Props {
+  /** Titolo della pagina (senza il nome del sito). */
+  titolo?: string;
+  descrizione?: string;
+  /** Immagine Open Graph assoluta o relativa alla base. Predefinita: /og.png */
+  immagine?: string;
+  tipo?: 'website' | 'article';
+  noindex?: boolean;
+}
+const { titolo, descrizione = SITE.descrizione, immagine, tipo = 'website', noindex = false } = Astro.props;
+const titoloCompleto = titolo ? `${titolo} | ${SITE.nome}` : `${SITE.nome} – Sport da combattimento a Siena · Contradaioli del Nicchio`;
+const canonico = new URL(Astro.url.pathname, Astro.site);
+const og = new URL(immagine ?? url('/og.png'), Astro.site);
+---
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <title>{titoloCompleto}</title>
+    <meta name="description" content={descrizione} />
+    <link rel="canonical" href={canonico} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#071a3d" />
+
+    <link rel="icon" href={url('/favicon.svg')} type="image/svg+xml" />
+    <link rel="icon" href={url('/favicon-32.png')} sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href={url('/apple-touch-icon.png')} />
+    <link rel="manifest" href={url('/manifest.webmanifest')} />
+    <link rel="sitemap" href={url('/sitemap-index.xml')} />
+    <link rel="preload" href={antonWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={archivoWoff2} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="it_IT" />
+    <meta property="og:site_name" content={SITE.nome} />
+    <meta property="og:title" content={titoloCompleto} />
+    <meta property="og:description" content={descrizione} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="salta-contenuto" href="#contenuto">Vai al contenuto</a>
+    <Header />
+    <main id="contenuto" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <WhatsAppFlottante />
+
+    <script>
+      // Comparsa allo scroll: leggera, disattivata con prefers-reduced-motion (vedi global.css).
+      const elementi = document.querySelectorAll('[data-rivela]');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (voci) => {
+            for (const v of voci) {
+              if (v.isIntersecting) {
+                v.target.classList.add('visibile');
+                io.unobserve(v.target);
+              }
+            }
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+        );
+        elementi.forEach((el) => io.observe(el));
+      } else {
+        elementi.forEach((el) => el.classList.add('visibile'));
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  main {
+    display: block;
+  }
+  main:focus {
+    outline: none;
+  }
+</style>

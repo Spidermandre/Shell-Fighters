@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import Pagina from '../../layouts/Pagina.astro';
+import EventoCard from '../../components/EventoCard.astro';
+
+const eventi = (await getCollection('eventi', ({ data }) => !data.bozza)).sort((a, b) => b.data.data.valueOf() - a.data.data.valueOf());
+---
+<Pagina
+  titolo="Eventi e news"
+  descrizione="Eventi, stage, serate e novità di Shell Fighters, l'associazione sportiva dei contradaioli del Nicchio a Siena."
+  occhiello="Round 04 · Eventi e news"
+  titoloGrande="Dalla <em>palestra</em>"
+  sottotitolo="Stage, serate, risultati e novità della stagione."
+>
+  <section class="sezione" aria-label="Elenco eventi e news">
+    <div class="contenitore">
+      {eventi.length ? (
+        <ul class="lista" role="list">
+          {eventi.map((e, i) => (
+            <li data-rivela style={`--ritardo:${(i % 3) * 0.08}s`}><EventoCard evento={e} livelloTitolo="h2" /></li>
+          ))}
+        </ul>
+      ) : (
+        <p class="lead">Nessun evento in programma per ora. Torna a trovarci presto.</p>
+      )}
+    </div>
+  </section>
+</Pagina>
+
+<style>
+  .lista {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-7) var(--s-5);
+  }
+  @media (min-width: 44em) {
+    .lista {
+      grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    }
+  }
+</style>

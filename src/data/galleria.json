@@ -1,0 +1,65 @@
+{
+  "_istruzioni": "TODO: foto SEGNAPOSTO. Metti i file in src/assets/foto/galleria/ e aggiungi qui una voce per ciascuno. 'alt' descrive la foto per chi non vede (obbligatorio); 'didascalia' è facoltativa.",
+  "foto": [
+    {
+      "file": "galleria-01.jpg",
+      "alt": "Immagine segnaposto: guardia alta",
+      "didascalia": "Guardia alta"
+    },
+    {
+      "file": "galleria-02.jpg",
+      "alt": "Immagine segnaposto: lavoro al sacco",
+      "didascalia": "Lavoro al sacco"
+    },
+    {
+      "file": "galleria-03.jpg",
+      "alt": "Immagine segnaposto: il ring prima dell'allenamento",
+      "didascalia": "Il ring prima dell'allenamento"
+    },
+    {
+      "file": "galleria-04.jpg",
+      "alt": "Immagine segnaposto: pao e tibie",
+      "didascalia": "Pao e tibie"
+    },
+    {
+      "file": "galleria-05.jpg",
+      "alt": "Immagine segnaposto: salto della corda",
+      "didascalia": "Salto della corda"
+    },
+    {
+      "file": "galleria-06.jpg",
+      "alt": "Immagine segnaposto: clinch",
+      "didascalia": "Clinch"
+    },
+    {
+      "file": "galleria-07.jpg",
+      "alt": "Immagine segnaposto: guantoni appesi",
+      "didascalia": "Guantoni appesi"
+    },
+    {
+      "file": "galleria-08.jpg",
+      "alt": "Immagine segnaposto: sparring tecnico",
+      "didascalia": "Sparring tecnico"
+    },
+    {
+      "file": "galleria-09.jpg",
+      "alt": "Immagine segnaposto: la squadra",
+      "didascalia": "La squadra"
+    },
+    {
+      "file": "galleria-10.jpg",
+      "alt": "Immagine segnaposto: bende alle mani",
+      "didascalia": "Bende alle mani"
+    },
+    {
+      "file": "galleria-11.jpg",
+      "alt": "Immagine segnaposto: fine round",
+      "didascalia": "Fine round"
+    },
+    {
+      "file": "galleria-12.jpg",
+      "alt": "Immagine segnaposto: siena al tramonto",
+      "didascalia": "Siena al tramonto"
+    }
+  ]
+}

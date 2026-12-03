@@ -1,0 +1,256 @@
+---
+import Logo from './Logo.astro';
+import Icona from './Icona.astro';
+import { MENU, SITE } from '../config/site';
+import { url } from '../lib/url';
+
+const corrente = Astro.url.pathname.replace(/\/?$/, '/');
+const attivo = (href: string) => corrente.startsWith(url(href));
+---
+<header class="testata" data-testata>
+  <div class="testata__barra contenitore">
+    <a class="testata__logo" href={url('/')}>
+      <Logo etichetta={`${SITE.nome} – Home`} class="logo-pieno" />
+      <Logo variante="icona" class="logo-mini" />
+    </a>
+
+    <nav class="nav" aria-label="Principale">
+      <button class="nav__apri" type="button" aria-expanded="false" aria-controls="menu-principale" data-menu-apri>
+        <Icona nome="menu" class="nav__ico-menu" />
+        <Icona nome="chiudi" class="nav__ico-chiudi" />
+        <span class="sr-only">Menu</span>
+      </button>
+      <div class="nav__pannello" id="menu-principale" data-menu-pannello>
+        <ul class="nav__lista" role="list">
+          {MENU.map((v, i) => (
+            <li style={`--i:${i}`}>
+              <a class="nav__link" href={url(v.href)} aria-current={attivo(v.href) ? 'page' : undefined}>
+                <span class="nav__num" aria-hidden="true">0{i + 1}</span>{v.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="nav__nota">{SITE.indipendenza}</p>
+      </div>
+    </nav>
+
+    <a class="btn testata__cta" href={url('/iscrizioni/')}>Iscriviti</a>
+  </div>
+</header>
+
+<script>
+  const testata = document.querySelector<HTMLElement>('[data-testata]')!;
+  const apri = testata.querySelector<HTMLButtonElement>('[data-menu-apri]')!;
+  const pannello = testata.querySelector<HTMLElement>('[data-menu-pannello]')!;
+
+  const imposta = (aperto: boolean) => {
+    apri.setAttribute('aria-expanded', String(aperto));
+    apri.querySelector('.sr-only')!.textContent = aperto ? 'Chiudi menu' : 'Menu';
+    testata.classList.toggle('menu-aperto', aperto);
+    document.documentElement.classList.toggle('blocca-scroll', aperto);
+  };
+  apri.addEventListener('click', () => imposta(apri.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && testata.classList.contains('menu-aperto')) {
+      imposta(false);
+      apri.focus();
+    }
+  });
+  matchMedia('(min-width: 64em)').addEventListener('change', () => imposta(false));
+
+  const aggiorna = () => testata.classList.toggle('scorsa', scrollY > 24);
+  aggiorna();
+  addEventListener('scroll', aggiorna, { passive: true });
+</script>
+
+<style>
+  .testata {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    height: var(--header-h);
+    transition:
+      background-color 0.4s,
+      box-shadow 0.4s;
+  }
+  .testata.scorsa,
+  .testata.menu-aperto {
+    background: rgb(4 14 36 / 0.92);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 1px 0 var(--avorio-08);
+  }
+  /* backdrop-filter crea un contenitore per gli elementi fixed: va tolto col menu aperto */
+  .testata.menu-aperto {
+    backdrop-filter: none;
+    background: var(--blu-abisso);
+  }
+  .testata__barra {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--s-4);
+  }
+  .testata__logo {
+    display: block;
+    margin-right: auto;
+    color: var(--avorio);
+    position: relative;
+    z-index: 2;
+  }
+  .testata__logo :global(.logo) {
+    height: 2.6rem;
+    width: auto;
+  }
+  .testata__cta {
+    min-height: 2.6rem;
+    padding: 0.6em 1.1em;
+    font-size: 1rem;
+    position: relative;
+    z-index: 2;
+  }
+
+  /* — Mobile: pannello a tutto schermo — */
+  .nav__apri {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 2.9rem;
+    height: 2.9rem;
+    border: 1px solid var(--avorio-15);
+    background: transparent;
+    border-radius: var(--raggio);
+  }
+  .nav__apri :global(.nav__ico-chiudi),
+  .menu-aperto .nav__apri :global(.nav__ico-menu) {
+    display: none;
+  }
+  .menu-aperto .nav__apri :global(.nav__ico-chiudi) {
+    display: block;
+  }
+  .nav__pannello {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: calc(var(--header-h) + var(--s-5)) var(--margine) var(--s-6);
+    background:
+      linear-gradient(180deg, transparent 70%, rgb(200 16 46 / 0.25)),
+      var(--blu-abisso);
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      visibility 0.3s;
+  }
+  .menu-aperto .nav__pannello {
+    visibility: visible;
+    opacity: 1;
+  }
+  .nav__lista {
+    list-style: none;
+    padding: 0;
+  }
+  .nav__link {
+    display: flex;
+    align-items: baseline;
+    gap: var(--s-4);
+    padding-block: 0.2em;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 11vw, 4.5rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+  .nav__num {
+    font-family: var(--font-testo);
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--oro);
+  }
+  .nav__link[aria-current='page'] {
+    color: var(--oro);
+  }
+  .menu-aperto .nav__lista li {
+    animation: entra 0.5s var(--ease-colpo) both;
+    animation-delay: calc(var(--i) * 0.05s + 0.05s);
+  }
+  @keyframes entra {
+    from {
+      opacity: 0;
+      transform: translateX(-24px);
+    }
+  }
+  .nav__nota {
+    margin-top: var(--s-7);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--t-l);
+    color: var(--avorio-60);
+  }
+
+  /* — Desktop: menu in linea — */
+  @media (min-width: 64em) {
+    .nav__apri,
+    .nav__nota,
+    .nav__num {
+      display: none;
+    }
+    .nav__pannello {
+      position: static;
+      visibility: visible;
+      opacity: 1;
+      padding: 0;
+      background: none;
+    }
+    .nav__lista {
+      display: flex;
+      gap: var(--s-1);
+    }
+    .nav__link {
+      position: relative;
+      font-family: var(--font-testo);
+      font-size: var(--t-s);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 0.6em 0.9em;
+    }
+    .nav__link::after {
+      content: '';
+      position: absolute;
+      left: 0.9em;
+      right: 0.9em;
+      bottom: 0.25em;
+      height: 2px;
+      background: var(--oro);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--durata) var(--ease-colpo);
+    }
+    .nav__link:hover::after,
+    .nav__link[aria-current='page']::after {
+      transform: scaleX(1);
+    }
+    .testata__logo :global(.logo) {
+      height: 3rem;
+    }
+  }
+  .testata__logo :global(.logo-mini) {
+    display: none;
+  }
+  @media (max-width: 23.5em) {
+    .testata__logo :global(.logo-pieno) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .testata__logo :global(.logo-mini) {
+      display: block;
+    }
+  }
+</style>
