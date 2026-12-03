@@ -34,7 +34,7 @@ const attivo = (href: string) => corrente.startsWith(url(href));
       </div>
     </nav>
 
-    <a class="btn testata__cta" href={url('/iscrizioni/')}>Iscriviti</a>
+    <a class="btn testata__cta" href={url('/iscrizioni/')} aria-current={attivo('/iscrizioni/') ? 'page' : undefined}>Iscriviti</a>
   </div>
 </header>
 

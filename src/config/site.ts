@@ -65,5 +65,4 @@ export const MENU = [
   { href: '/orari/', label: 'Orari' },
   { href: '/galleria/', label: 'Galleria' },
   { href: '/eventi/', label: 'Eventi' },
-  { href: '/iscrizioni/', label: 'Contatti' },
 ] as const;

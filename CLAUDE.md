@@ -110,7 +110,7 @@ coerente con la palette. Aggiornare `CREDITS.md` con autore e fonte.
 ### Sostituire il logo
 Rimpiazzare `src/assets/brand/logo.svg` mantenendo: icona nel quadrato 0–100 (`<g class="sf-icona">`), scritta a
 destra (`<g class="sf-scritta">`, colore `currentColor`). Poi `npm run brand` per favicon e `og.png`.
-Le classi `sf-contorno`, `sf-costole` (con `pathLength="1"`), `sf-facce`, `sf-nodo` animano la hero: se mancano il
+Le classi `sf-contorno`, `sf-costole` (con `pathLength="1"`), `sf-facce`, `sf-guanto-sx`, `sf-guanto-dx` animano la hero: se mancano il
 logo si vede comunque, solo senza animazione di disegno.
 
 ### Discipline e corsi
