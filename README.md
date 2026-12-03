@@ -1,7 +1,7 @@
 # Shell Fighters — sito web
 
 Sito di **Shell Fighters**, associazione sportiva indipendente di contradaioli del Nicchio (Siena):
-MMA, Kickboxing, Muay Thai e Boxe. Sito statico costruito con [Astro](https://astro.build), pubblicato su GitHub Pages.
+Boxe e Muay Thai, con corsi per principianti e avanzati. Sito statico costruito con [Astro](https://astro.build), pubblicato su GitHub Pages.
 
 > Associazione sportiva indipendente di contradaioli del Nicchio. Non è un organo ufficiale della Nobile Contrada del Nicchio.
 

@@ -1,17 +1,33 @@
 /**
- * LE QUATTRO DISCIPLINE
- * Testi e immagini delle pagine /discipline/ e delle card in home.
+ * LE DISCIPLINE E I LORO CORSI
+ * Due discipline (Boxe e Muay Thai), ciascuna con due corsi: Principianti e Avanzati.
+ * Testi e immagini delle pagine /discipline/, delle card in home, degli orari e del modulo.
  * Per cambiare una foto sostituisci il file in src/assets/foto/ (stesso nome)
  * oppure cambia l'import qui sotto.
  */
 import type { ImageMetadata } from 'astro';
-import fotoMma from '../assets/foto/disciplina-mma.jpg';
-import fotoKick from '../assets/foto/disciplina-kickboxing.jpg';
 import fotoMuay from '../assets/foto/disciplina-muay-thai.jpg';
 import fotoBoxe from '../assets/foto/disciplina-boxe.jpg';
 
+export type SlugDisciplina = 'boxe' | 'muay-thai';
+export type SlugCategoria = 'principianti' | 'avanzati';
+
+/** Le categorie (corsi) valide per ogni disciplina, nell'ordine in cui vengono mostrate. */
+export const CATEGORIE: { slug: SlugCategoria; nome: string }[] = [
+  { slug: 'principianti', nome: 'Principianti' },
+  { slug: 'avanzati', nome: 'Avanzati' },
+];
+
+export interface Corso {
+  categoria: SlugCategoria;
+  /** Per chi è il corso, in una frase. */
+  perChi: string;
+  /** Cosa si fa, in breve. */
+  contenuti: string[];
+}
+
 export interface Disciplina {
-  slug: 'mma' | 'kickboxing' | 'muay-thai' | 'boxe';
+  slug: SlugDisciplina;
   nome: string;
   numero: string;
   /** Una riga d'impatto. */
@@ -23,69 +39,55 @@ export interface Disciplina {
   allenamento: string[];
   /** Le "armi" della disciplina, mostrate come etichette. */
   armi: string[];
+  corsi: Corso[];
   foto: ImageMetadata;
   alt: string;
 }
 
 export const DISCIPLINE: Disciplina[] = [
   {
-    slug: 'mma',
-    nome: 'MMA',
+    slug: 'boxe',
+    nome: 'Boxe',
     numero: '01',
-    claim: 'In piedi, a terra, ovunque.',
-    breve: 'Arti marziali miste: colpi, prese, proiezioni e lotta a terra in un unico sport completo.',
+    claim: 'La nobile arte.',
+    breve: 'Solo pugni, ma tutto il resto conta: gambe, schivate, strategia. La radice di tutto.',
     descrizione: [
-      'Le MMA mettono insieme il meglio degli sport da combattimento: i colpi del kickboxing e della boxe, le proiezioni della lotta, il controllo e le leve del grappling. È la disciplina più completa che ci sia, e anche la più onesta: ti mostra subito dove sei forte e dove devi lavorare.',
-      'Da noi si impara per gradi. Prima le basi in piedi, poi il passaggio a terra, infine il collegamento tra le due cose. Lo sparring arriva quando sei pronto, mai prima, e sempre con le protezioni.',
+      'La boxe è la nobile arte: quattro colpi, infinite combinazioni. Sembra semplice, ma è uno degli sport più tecnici al mondo. Impari a muovere i piedi, a schivare, a leggere l’avversario e a scegliere il momento giusto.',
+      'È un allenamento formidabile per il fiato e per la testa. Si inizia dalla guardia, si finisce al ring: un passo alla volta, nel corso giusto per il tuo livello.',
     ],
     adatta: [
-      'Chi vuole un allenamento completo, fisico e mentale',
-      'Chi viene da un altro sport da combattimento e vuole completarsi',
-      'Principianti curiosi: si parte da zero, senza fretta',
-      'Agonisti che preparano incontri dilettantistici',
+      'Chi vuole tecnica pura e precisione',
+      'Chi cerca un allenamento cardio di altissimo livello',
+      'Principianti, ragazzi e adulti',
+      'Chi ha già esperienza e vuole fare sparring con regolarità',
     ],
     allenamento: [
-      'Riscaldamento e preparazione atletica a corpo libero',
-      'Tecnica in piedi: guardia, colpi, difese',
-      'Lotta: atterramenti, controllo, uscite da sotto',
-      'Grappling a terra: posizioni, leve e strangolamenti in sicurezza',
-      'Sparring tecnico e situazionale, a intensità controllata',
+      'Corda, footwork e shadow boxing',
+      'Tecnica: diretti, ganci, montanti e difese',
+      'Sacchi, pera e colpitori',
+      'Lavoro a coppie su schivate e contro',
+      'Sparring a guanti, con regole e protezioni',
     ],
-    armi: ['Pugni', 'Calci', 'Ginocchia', 'Proiezioni', 'Lotta a terra'],
-    foto: fotoMma,
-    alt: 'Immagine segnaposto per la disciplina MMA' /* TODO: alt della foto reale */,
-  },
-  {
-    slug: 'kickboxing',
-    nome: 'Kickboxing',
-    numero: '02',
-    claim: 'Gambe veloci, testa fredda.',
-    breve: 'Pugni e calci in combinazione: ritmo, esplosività e una grande scuola di disciplina.',
-    descrizione: [
-      'Il kickboxing unisce le tecniche di pugno della boxe ai calci delle arti marziali. È uno sport dinamico e spettacolare, che costruisce coordinazione, fiato ed esplosività come pochi altri.',
-      'Lavoriamo molto su combinazioni, distanza e tempismo. Si comincia ai sacchi e ai colpitori, poi si passa al lavoro a coppie: ogni esercizio ha un perché, e ogni round ti lascia qualcosa.',
+    armi: ['Diretto', 'Gancio', 'Montante', 'Footwork', 'Schivate'],
+    corsi: [
+      {
+        categoria: 'principianti',
+        perChi: 'Per chi parte da zero o non si allena da tempo.',
+        contenuti: ['Guardia, postura e spostamenti', 'I quattro colpi base e le prime difese', 'Sacco e colpitori, senza contatto pieno', 'Preparazione atletica progressiva'],
+      },
+      {
+        categoria: 'avanzati',
+        perChi: 'Per chi ha già basi solide e vuole alzare il ritmo.',
+        contenuti: ['Combinazioni, contrattacchi e lavoro di distanza', 'Strategia e lettura dell’avversario', 'Sparring regolare a intensità controllata', 'Condizionamento da combattimento'],
+      },
     ],
-    adatta: [
-      'Chi cerca un allenamento intenso e divertente',
-      'Chi vuole migliorare forma fisica e coordinazione',
-      'Principianti assoluti',
-      'Chi punta alle competizioni di light e full contact',
-    ],
-    allenamento: [
-      'Salto della corda e mobilità',
-      'Tecnica di pugni e calci, a vuoto e allo specchio',
-      'Combinazioni ai sacchi e ai colpitori',
-      'Lavoro a coppie su distanza e contrattacco',
-      'Sparring leggero e condizionamento finale',
-    ],
-    armi: ['Pugni', 'Calci', 'Spostamenti', 'Combinazioni'],
-    foto: fotoKick,
-    alt: 'Immagine segnaposto per la disciplina Kickboxing' /* TODO: alt della foto reale */,
+    foto: fotoBoxe,
+    alt: 'Immagine segnaposto per la disciplina Boxe' /* TODO: alt della foto reale */,
   },
   {
     slug: 'muay-thai',
     nome: 'Muay Thai',
-    numero: '03',
+    numero: '02',
     claim: 'L’arte delle otto armi.',
     breve: 'La boxe thailandese: pugni, calci, gomiti, ginocchia e clinch. Tradizione e potenza.',
     descrizione: [
@@ -96,7 +98,7 @@ export const DISCIPLINE: Disciplina[] = [
       'Chi ama la tradizione e la tecnica',
       'Chi vuole costruire resistenza e potenza',
       'Principianti motivati',
-      'Chi viene dal kickboxing e vuole aggiungere gomiti, ginocchia e clinch',
+      'Chi viene dalla boxe e vuole aggiungere calci, gomiti, ginocchia e clinch',
     ],
     allenamento: [
       'Riscaldamento tradizionale e corsa sul posto',
@@ -106,36 +108,32 @@ export const DISCIPLINE: Disciplina[] = [
       'Sparring tecnico e condizionamento',
     ],
     armi: ['Pugni', 'Calci', 'Gomiti', 'Ginocchia', 'Clinch'],
+    corsi: [
+      {
+        categoria: 'principianti',
+        perChi: 'Per chi si avvicina alla Muay Thai per la prima volta.',
+        contenuti: ['Guardia e spostamenti', 'Pugni, calci e ginocchiate di base', 'Lavoro ai pao e al sacco', 'Prime prese di clinch, in sicurezza'],
+      },
+      {
+        categoria: 'avanzati',
+        perChi: 'Per chi conosce già le otto armi e vuole affinarle.',
+        contenuti: ['Combinazioni complete con gomiti e ginocchia', 'Clinch avanzato: sbilanciamenti e uscite', 'Sparring tecnico regolare', 'Preparazione per chi vuole gareggiare'],
+      },
+    ],
     foto: fotoMuay,
     alt: 'Immagine segnaposto per la disciplina Muay Thai' /* TODO: alt della foto reale */,
-  },
-  {
-    slug: 'boxe',
-    nome: 'Boxe',
-    numero: '04',
-    claim: 'La nobile arte.',
-    breve: 'Solo pugni, ma tutto il resto conta: gambe, schivate, strategia. La radice di tutto.',
-    descrizione: [
-      'La boxe è la nobile arte: quattro colpi, infinite combinazioni. Sembra semplice, ma è uno degli sport più tecnici al mondo. Impari a muovere i piedi, a schivare, a leggere l’avversario e a scegliere il momento giusto.',
-      'È la base di qualunque sport da combattimento in piedi e un allenamento formidabile per il fiato e la testa. Si inizia dalla guardia, si finisce al ring: un passo alla volta.',
-    ],
-    adatta: [
-      'Chi vuole tecnica pura e precisione',
-      'Chi cerca un allenamento cardio di altissimo livello',
-      'Principianti, ragazzi e adulti',
-      'Chi vuole migliorare la parte in piedi per le MMA',
-    ],
-    allenamento: [
-      'Corda, footwork e shadow boxing',
-      'Tecnica: diretti, ganci, montanti e difese',
-      'Sacchi, pera e colpitori',
-      'Lavoro a coppie su schivate e contro',
-      'Sparring a guanti, con regole e protezioni',
-    ],
-    armi: ['Diretto', 'Gancio', 'Montante', 'Footwork', 'Schivate'],
-    foto: fotoBoxe,
-    alt: 'Immagine segnaposto per la disciplina Boxe' /* TODO: alt della foto reale */,
   },
 ];
 
 export const nomeDisciplina = (slug: string) => DISCIPLINE.find((d) => d.slug === slug)?.nome ?? slug;
+export const nomeCategoria = (slug: string) => CATEGORIE.find((c) => c.slug === slug)?.nome ?? slug;
+
+/** Tutti i corsi (disciplina × categoria), es. per il modulo d'iscrizione. */
+export const CORSI = DISCIPLINE.flatMap((d) =>
+  d.corsi.map((c) => ({
+    slug: `${d.slug}-${c.categoria}`,
+    disciplina: d,
+    categoria: c.categoria,
+    nome: `${d.nome} ${nomeCategoria(c.categoria)}`,
+  })),
+);

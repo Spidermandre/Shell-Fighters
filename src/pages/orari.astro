@@ -2,7 +2,7 @@
 import Pagina from '../layouts/Pagina.astro';
 import Icona from '../components/Icona.astro';
 import { ORARI } from '../lib/orari';
-import { DISCIPLINE, nomeDisciplina } from '../data/discipline';
+import { DISCIPLINE, nomeDisciplina, nomeCategoria } from '../data/discipline';
 import { linkWhatsApp } from '../config/site';
 import { url } from '../lib/url';
 
@@ -14,7 +14,7 @@ const abbrev = (g: string) => g.slice(0, 3);
 ---
 <Pagina
   titolo="Orari"
-  descrizione="Gli orari settimanali di MMA, Kickboxing, Muay Thai e Boxe di Shell Fighters a Siena."
+  descrizione="Gli orari settimanali dei corsi di Boxe e Muay Thai, principianti e avanzati, di Shell Fighters a Siena."
   occhiello="Round 03 · Orari"
   titoloGrande="La settimana <em>sul tappeto</em>"
   sottotitolo={`${ORARI.aggiornato}. ${ORARI.nota}`}
@@ -52,9 +52,9 @@ const abbrev = (g: string) => g.slice(0, 3);
                   return (
                     <td data-giorno={i}>
                       {l ? (
-                        <div class={`lezione lezione--${l.disciplina}`}>
+                        <div class={`lezione lezione--${l.disciplina} lezione--${l.categoria}`}>
                           <span class="lezione__nome">{nomeDisciplina(l.disciplina)}</span>
-                          <span class="lezione__livello">{l.livello}</span>
+                          <span class="lezione__livello">{nomeCategoria(l.categoria)}</span>
                         </div>
                       ) : (
                         <span class="vuoto" aria-label="Nessuna lezione">—</span>
@@ -78,10 +78,10 @@ const abbrev = (g: string) => g.slice(0, 3);
             {g.lezioni.length ? (
               <ul role="list" class="scheda__lezioni">
                 {g.lezioni.map((l) => (
-                  <li class={`lezione lezione--${l.disciplina}`}>
+                  <li class={`lezione lezione--${l.disciplina} lezione--${l.categoria}`}>
                     <span class="lezione__ora">{l.inizio}–{l.fine}</span>
                     <span class="lezione__nome">{nomeDisciplina(l.disciplina)}</span>
-                    <span class="lezione__livello">{l.livello}</span>
+                    <span class="lezione__livello">{nomeCategoria(l.categoria)}</span>
                   </li>
                 ))}
               </ul>
@@ -93,7 +93,7 @@ const abbrev = (g: string) => g.slice(0, 3);
       </ol>
 
       <div class="orari__piede">
-        <p>Dubbi su livello o disciplina? Chiedi a noi prima di venire.</p>
+        <p>Non sai quale corso fa per te? Chiedi a noi prima di venire.</p>
         <div class="orari__azioni">
           <a class="btn" href={url('/iscrizioni/')}>Richiedi l’iscrizione <Icona nome="freccia" /></a>
           <a class="btn btn--whatsapp" href={linkWhatsApp('Ciao! Avrei una domanda sugli orari.')} target="_blank" rel="noopener">
@@ -134,21 +134,23 @@ const abbrev = (g: string) => g.slice(0, 3);
     background: var(--c);
     clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   }
-  .pallino--mma,
-  .lezione--mma {
-    --c: var(--rosso-acceso);
-  }
-  .pallino--kickboxing,
-  .lezione--kickboxing {
+  .pallino--boxe,
+  .lezione--boxe {
     --c: var(--oro);
+    --c-testo: var(--blu-notte); /* 10,2:1 */
   }
   .pallino--muay-thai,
   .lezione--muay-thai {
-    --c: #4f86e8;
+    --c: var(--rosso-acceso);
+    --c-testo: #fff; /* 4,8:1 */
   }
-  .pallino--boxe,
-  .lezione--boxe {
-    --c: var(--avorio);
+  /* Corsi avanzati: fondo pieno nel colore della disciplina, per distinguerli a colpo d'occhio */
+  .lezione--avanzati .lezione__livello {
+    justify-self: start;
+    padding: 0.1em 0.5em;
+    background: var(--c);
+    color: var(--c-testo);
+    font-weight: 700;
   }
 
   /* — Tabella (da 48em) — */

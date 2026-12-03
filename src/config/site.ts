@@ -12,7 +12,7 @@ export const SITE = {
   ragioneSociale: 'A.S.D. Shell Fighters', // TODO: verificare la denominazione esatta da statuto
   motto: 'Nati nel Nicchio. Forgiati sul tappeto.',
   descrizione:
-    'Shell Fighters è l’associazione sportiva indipendente dei contradaioli del Nicchio a Siena: MMA, Kickboxing, Muay Thai e Boxe per ragazzi e adulti, dai principianti agli agonisti.',
+    'Shell Fighters è l’associazione sportiva indipendente dei contradaioli del Nicchio a Siena: Boxe e Muay Thai per ragazzi e adulti, con corsi per principianti e per avanzati.',
   /** Frase di indipendenza dalla Contrada: compare in home e nel footer. */
   indipendenza: 'Associazione sportiva indipendente di contradaioli del Nicchio',
   disclaimer:

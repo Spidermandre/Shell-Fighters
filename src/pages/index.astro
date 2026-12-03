@@ -32,14 +32,15 @@ const eventi = (await getCollection('eventi', ({ data }) => !data.bozza))
             Shell Fighters nasce dentro il Nicchio: un gruppo di contradaioli che ha deciso di portare in palestra lo stesso spirito che si respira in Società e per le strade del rione.
           </p>
           <p>
-            Ci alleniamo in MMA, Kickboxing, Muay Thai e Boxe, ragazzi e adulti insieme, dai principianti agli agonisti. Il nome viene dal nostro simbolo, la conchiglia: dura fuori, unita dentro.
+            Ci alleniamo in Boxe e Muay Thai, ragazzi e adulti insieme, con corsi separati per principianti e per avanzati. Il nome viene dal nostro simbolo, la conchiglia: dura fuori, unita dentro.
           </p>
           <p class="chi__chiusa">
             <strong>Siamo una società chiusa:</strong> l’iscrizione è riservata ai contradaioli del Nicchio, dai {SITE.etaMinima} anni in su.
           </p>
         </div>
         <ul class="chi__numeri" role="list" data-rivela style="--ritardo:.1s">
-          <li><b>4</b><span>discipline</span></li>
+          <li><b>2</b><span>discipline</span></li>
+          <li><b>4</b><span>corsi</span></li>
           <li><b>1</b><span>Contrada</span></li>
           <li><b>0</b><span>scorciatoie</span></li>
         </ul>
@@ -49,7 +50,7 @@ const eventi = (await getCollection('eventi', ({ data }) => !data.bozza))
           <Picture src={fotoChiSiamo} alt="Immagine segnaposto per il gruppo in palestra" widths={[420, 700, 900]} sizes="(min-width: 60em) 40vw, 90vw" formats={['avif', 'webp']} loading="lazy" />
         </div>
         <blockquote class="chi__citazione citazione">
-          <p>“La conchiglia si porta nel cuore. Sul tappeto, si porta addosso.”</p>
+          <p>“Il Nicchio nel cuore, il sudore in palestra”</p>
         </blockquote>
         <div class="chi__sigillo" aria-hidden="true"><Logo variante="icona" /></div>
       </figure>
@@ -60,8 +61,8 @@ const eventi = (await getCollection('eventi', ({ data }) => !data.bozza))
   <section class="sezione sezione--abisso discipline" aria-labelledby="t-discipline">
     <div class="contenitore">
       <div class="discipline__testa">
-        <Round numero="02" occhiello="Discipline" titolo="Quattro modi di <em>salire sul ring</em>" id="t-discipline" />
-        <p class="lead" data-rivela>Ogni disciplina ha la sua scuola, le sue armi e il suo carattere. Scegli da dove partire: puoi sempre cambiare angolo.</p>
+        <Round numero="02" occhiello="Discipline" titolo="Due discipline, <em>quattro corsi</em>" id="t-discipline" />
+        <p class="lead" data-rivela>Ogni disciplina ha il suo corso per principianti e il suo corso per avanzati. Scegli da dove partire: puoi sempre cambiare angolo.</p>
       </div>
       <ul class="discipline__griglia" role="list">
         {DISCIPLINE.map((d, i) => (
@@ -79,7 +80,7 @@ const eventi = (await getCollection('eventi', ({ data }) => !data.bozza))
         <li data-rivela>
           <span class="come__n" aria-hidden="true">1</span>
           <h3>Compila il modulo</h3>
-          <p>Nome, età, disciplina e livello. Due minuti, poi si apre WhatsApp con il messaggio già pronto.</p>
+          <p>Nome, età, corso ed esperienza. Due minuti, poi si apre WhatsApp con il messaggio già pronto.</p>
         </li>
         <li data-rivela style="--ritardo:.1s">
           <span class="come__n" aria-hidden="true">2</span>
@@ -175,7 +176,7 @@ const eventi = (await getCollection('eventi', ({ data }) => !data.bozza))
     line-height: 1;
     color: var(--oro);
   }
-  .chi__numeri li:nth-child(3) b {
+  .chi__numeri li:last-child b {
     color: var(--rosso-acceso);
   }
   .chi__numeri span {
@@ -251,10 +252,7 @@ const eventi = (await getCollection('eventi', ({ data }) => !data.bozza))
       grid-template-columns: repeat(2, 1fr);
     }
   }
-  @media (min-width: 72em) {
-    .discipline__griglia {
-      grid-template-columns: repeat(4, 1fr);
-    }
+  @media (min-width: 60em) {
     .discipline__griglia li:nth-child(even) {
       margin-top: var(--s-7);
     }

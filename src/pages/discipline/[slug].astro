@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import Round from '../../components/Round.astro';
 import Icona from '../../components/Icona.astro';
 import Nastro from '../../components/Nastro.astro';
-import { DISCIPLINE, type Disciplina } from '../../data/discipline';
+import { DISCIPLINE, nomeCategoria, type Disciplina } from '../../data/discipline';
 import { lezioniDi } from '../../lib/orari';
 import { SITE } from '../../config/site';
 import { url } from '../../lib/url';
@@ -66,10 +66,31 @@ const prossima = DISCIPLINE[(i + 1) % DISCIPLINE.length];
     </div>
   </section>
 
+  <section class="sezione sezione--abisso" aria-labelledby="t-corsi">
+    <div class="contenitore">
+      <Round numero="03" occhiello="I corsi" titolo={`Due corsi, <em>un solo ring</em>`} id="t-corsi" />
+      <ul class="corsi" role="list">
+        {d.corsi.map((c, n) => (
+          <li class:list={['corso', `corso--${c.categoria}`]} data-rivela style={`--ritardo:${n * 0.1}s`}>
+            <p class="corso__disciplina">{d.nome}</p>
+            <h3 class="corso__nome">{nomeCategoria(c.categoria)}</h3>
+            <p class="corso__perchi">{c.perChi}</p>
+            <ul class="corso__contenuti" role="list">
+              {c.contenuti.map((x) => <li>{x}</li>)}
+            </ul>
+            <a class="btn btn--contorno corso__cta" href={url(`/iscrizioni/?corso=${d.slug}-${c.categoria}`)}>
+              Richiedi questo corso<span class="sr-only">: {d.nome} {nomeCategoria(c.categoria).toLowerCase()}</span> <Icona nome="freccia" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
   <section class="sezione" aria-labelledby="t-quando">
     <div class="contenitore quando">
       <div>
-        <Round numero="03" occhiello="Orari" titolo="Quando ci <em>alleniamo</em>" id="t-quando" />
+        <Round numero="04" occhiello="Orari" titolo="Quando ci <em>alleniamo</em>" id="t-quando" />
         <a class="link-freccia" href={url('/orari/')}>Tutti gli orari della settimana <Icona nome="freccia" /></a>
       </div>
       {lezioni.length > 0 ? (
@@ -78,7 +99,7 @@ const prossima = DISCIPLINE[(i + 1) % DISCIPLINE.length];
             <li>
               <span class="quando__giorno">{l.giorno}</span>
               <span class="quando__ora">{l.inizio}–{l.fine}</span>
-              <span class="quando__livello">{l.livello}</span>
+              <span class="quando__livello">Corso {nomeCategoria(l.categoria).toLowerCase()}</span>
             </li>
           ))}
         </ul>
@@ -93,7 +114,7 @@ const prossima = DISCIPLINE[(i + 1) % DISCIPLINE.length];
       <div class="finale__cta" data-rivela>
         <p class="occhiello">Pronto a iniziare?</p>
         <p class="finale__titolo">Il tuo primo round di {d.nome}</p>
-        <a class="btn" href={url(`/iscrizioni/?disciplina=${d.slug}`)}>Compila il modulo <Icona nome="freccia" /></a>
+        <a class="btn" href={url('/iscrizioni/')}>Compila il modulo <Icona nome="freccia" /></a>
       </div>
       <a class="finale__prossima" href={url(`/discipline/${prossima.slug}/`)} data-rivela style="--ritardo:.1s">
         <span class="occhiello">Prossima disciplina</span>
@@ -242,6 +263,74 @@ const prossima = DISCIPLINE[(i + 1) % DISCIPLINE.length];
     font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.1rem);
     line-height: 1.05;
     text-transform: uppercase;
+  }
+  .corsi {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-5);
+  }
+  @media (min-width: 52em) {
+    .corsi {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .corso {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-3);
+    padding: var(--s-6) var(--s-5);
+    background: var(--blu-notte);
+    border: 1px solid var(--avorio-08);
+    border-top: 6px solid var(--oro);
+  }
+  .corso--avanzati {
+    border-top-color: var(--rosso);
+    background:
+      linear-gradient(135deg, rgb(200 16 46 / 0.14), transparent 60%),
+      var(--blu-notte);
+  }
+  .corso__disciplina {
+    font-size: var(--t-xs);
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--oro);
+  }
+  .corso__nome {
+    font-size: var(--t-2xl);
+  }
+  .corso__perchi {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--t-l);
+    line-height: 1.25;
+    color: var(--avorio-80);
+  }
+  .corso__contenuti {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+    margin-bottom: var(--s-4);
+  }
+  .corso__contenuti li {
+    display: flex;
+    gap: var(--s-3);
+  }
+  .corso__contenuti li::before {
+    content: '';
+    flex: none;
+    width: 0.65rem;
+    height: 0.65rem;
+    margin-top: 0.5em;
+    background: var(--oro);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+  .corso__cta {
+    margin-top: auto;
+    align-self: start;
   }
   .quando {
     display: grid;

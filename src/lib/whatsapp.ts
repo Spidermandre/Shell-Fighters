@@ -7,7 +7,8 @@ export interface DatiIscrizione {
   nome: string;
   eta: string;
   telefono: string;
-  disciplina: string;
+  /** Corso scelto, es. "Boxe Principianti". */
+  corso: string;
   esperienza: string;
   messaggio?: string;
 }
@@ -19,7 +20,7 @@ export function messaggioIscrizione(d: DatiIscrizione): string {
     `👤 *Nome e cognome:* ${d.nome}`,
     `🎂 *Età:* ${d.eta} anni`,
     `📞 *Telefono:* ${d.telefono}`,
-    `🥊 *Disciplina:* ${d.disciplina}`,
+    `🥊 *Corso:* ${d.corso}`,
     `📈 *Esperienza:* ${d.esperienza}`,
     '🐚 *Contradaiolo/a del Nicchio:* sì',
   ];

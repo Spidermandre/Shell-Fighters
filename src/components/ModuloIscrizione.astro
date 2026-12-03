@@ -1,7 +1,7 @@
 ---
 import Icona from './Icona.astro';
 import { SITE } from '../config/site';
-import { DISCIPLINE } from '../data/discipline';
+import { CORSI, nomeCategoria } from '../data/discipline';
 import { url } from '../lib/url';
 
 const LIVELLI = [
@@ -39,20 +39,20 @@ const LIVELLI = [
     </div>
   </div>
 
-  <fieldset class="campo scelte" id="f-disciplina">
-    <legend>Disciplina di interesse <span aria-hidden="true">*</span></legend>
+  <fieldset class="campo scelte" id="f-corso">
+    <legend>Corso di interesse <span aria-hidden="true">*</span></legend>
     <div class="scelte__griglia">
-      {DISCIPLINE.map((d) => (
+      {CORSI.map((c) => (
         <label class="scelta">
-          <input type="radio" name="disciplina" value={d.nome} data-slug={d.slug} required aria-describedby="f-disciplina-err" />
+          <input type="radio" name="corso" value={c.nome} data-slug={c.slug} required aria-describedby="f-corso-err" />
           <span class="scelta__corpo">
-            <span class="scelta__num" aria-hidden="true">{d.numero}</span>
-            <span class="scelta__nome">{d.nome}</span>
+            <span class="scelta__num">{c.disciplina.nome}</span>
+            <span class="scelta__nome">{nomeCategoria(c.categoria)}</span>
           </span>
         </label>
       ))}
     </div>
-    <p class="campo__errore" id="f-disciplina-err" data-errore></p>
+    <p class="campo__errore" id="f-corso-err" data-errore></p>
   </fieldset>
 
   <fieldset class="campo scelte" id="f-esperienza">
@@ -117,8 +117,8 @@ const LIVELLI = [
   const el = form.elements as HTMLFormControlsCollection & Record<string, any>;
   let tentato = false;
 
-  // Precompila la disciplina da ?disciplina=slug (link dalle pagine delle discipline)
-  const pre = new URLSearchParams(location.search).get('disciplina');
+  // Precompila il corso da ?corso=slug (link dalle pagine delle discipline, es. ?corso=boxe-principianti)
+  const pre = new URLSearchParams(location.search).get('corso');
   if (pre) form.querySelector<HTMLInputElement>(`input[data-slug="${CSS.escape(pre)}"]`)?.click();
 
   type Regola = { id: string; focus: string; etichetta: string; verifica: () => string };
@@ -153,7 +153,7 @@ const LIVELLI = [
         return '';
       },
     },
-    { id: 'f-disciplina', focus: 'f-disciplina', etichetta: 'Disciplina', verifica: () => (el.disciplina.value ? '' : 'Scegli una disciplina.') },
+    { id: 'f-corso', focus: 'f-corso', etichetta: 'Corso', verifica: () => (el.corso.value ? '' : 'Scegli il corso che ti interessa.') },
     { id: 'f-esperienza', focus: 'f-esperienza', etichetta: 'Esperienza', verifica: () => (el.esperienza.value ? '' : 'Scegli il tuo livello di esperienza.') },
     { id: 'f-nicchio', focus: 'f-nicchio', etichetta: 'Contradaiolo/a del Nicchio', verifica: () => (el.nicchio.checked ? '' : 'L’iscrizione è riservata ai contradaioli del Nicchio: conferma per proseguire.') },
     { id: 'f-privacy', focus: 'f-privacy', etichetta: 'Informativa privacy', verifica: () => (el.privacy.checked ? '' : 'Per proseguire devi dichiarare di aver letto l’informativa privacy.') },
@@ -224,7 +224,7 @@ const LIVELLI = [
       nome: el.nome.value.trim().replace(/\s+/g, ' '),
       eta: String(Number(el.eta.value)),
       telefono: el.telefono.value.trim(),
-      disciplina: el.disciplina.value,
+      corso: el.corso.value,
       esperienza: el.esperienza.value,
       messaggio: el.messaggio.value,
     });
@@ -381,6 +381,7 @@ const LIVELLI = [
     font-size: var(--t-xs);
     font-weight: 700;
     letter-spacing: 0.16em;
+    text-transform: uppercase;
     color: var(--rosso);
   }
   .scelta__nome {

@@ -4,7 +4,7 @@ interface Props {
   voci?: string[];
   variante?: 'oro' | 'rosso';
 }
-const { voci = ['MMA', 'Kickboxing', 'Muay Thai', 'Boxe', 'Siena', 'Nicchio'], variante = 'oro' } = Astro.props;
+const { voci = ['Boxe', 'Muay Thai', 'Principianti', 'Avanzati', 'Siena', 'Nicchio'], variante = 'oro' } = Astro.props;
 const giro = [...voci, ...voci];
 ---
 <div class="nastro-avvolgi" aria-hidden="true"><div class:list={['nastro', `nastro--${variante}`]}>

@@ -23,8 +23,6 @@ const forza = process.argv.includes('--forza');
 
 const IMMAGINI = [
   // file, larghezza, altezza, parola gigante, didascalia, x faro (%), angolo, accento
-  ['disciplina-mma.jpg', 1600, 1100, 'MMA', 'Tappeto e gabbia', 30, -7, '#C8102E'],
-  ['disciplina-kickboxing.jpg', 1600, 1100, 'KICK', 'Calcio al sacco', 70, 6, '#F2C230'],
   ['disciplina-muay-thai.jpg', 1600, 1100, 'MUAY', 'Lavoro ai pao', 40, -4, '#C8102E'],
   ['disciplina-boxe.jpg', 1600, 1100, 'BOXE', 'Guantoni sotto le luci', 60, 5, '#F2C230'],
   ['chi-siamo.jpg', 1200, 1500, 'NICCHIO', 'Il gruppo in palestra', 50, -90, '#F2C230'],

@@ -1,7 +1,7 @@
 # CLAUDE.md — Guida al progetto Shell Fighters
 
 Sito statico (Astro 7) dell'associazione sportiva **Shell Fighters** di Siena: contradaioli della Nobile Contrada del
-Nicchio che praticano MMA, Kickboxing, Muay Thai e Boxe. Sito **solo in italiano**, pubblicato su GitHub Pages in
+Nicchio che praticano **Boxe e Muay Thai**, ciascuna con due corsi: **Principianti** e **Avanzati**. Sito **solo in italiano**, pubblicato su GitHub Pages in
 `/Shell-Fighters/`. Le modifiche future verranno chieste a Claude Code: questo file spiega dove mettere le mani.
 
 ## Regole d'identità (da rispettare sempre)
@@ -36,7 +36,7 @@ astro.config.mjs            site + base (/Shell-Fighters) — istruzioni per un 
 src/
   config/site.ts            ★ contatti, WhatsApp, email, indirizzo+coordinate, dati legali, social, età minima, menu
   data/
-    discipline.ts           ★ testi, tecniche e foto delle 4 discipline
+    discipline.ts           ★ testi, corsi (principianti/avanzati) e foto delle 2 discipline
     orari.json              ★ orario settimanale
     galleria.json           ★ elenco foto della galleria (file + alt + didascalia)
   content/eventi/*.md       ★ eventi e news (content collection, schema in src/content.config.ts)
@@ -98,7 +98,7 @@ L'ottimizzazione (AVIF/WebP, dimensioni multiple, lazy loading) è automatica.
 
 ### Cambiare gli orari
 `src/data/orari.json`: per ogni giorno un elenco `lezioni` con `inizio`, `fine` (HH:MM), `disciplina`
-(`mma` | `kickboxing` | `muay-thai` | `boxe`) e `livello` (testo libero). Giorno senza corsi: `"lezioni": []`.
+(`boxe` | `muay-thai`) e `categoria` (`principianti` | `avanzati`). Giorno senza corsi: `"lezioni": []`.
 La tabella desktop, le schede mobile e il box orari di ogni pagina disciplina si aggiornano da soli.
 
 ### Sostituire le foto segnaposto
@@ -113,9 +113,12 @@ destra (`<g class="sf-scritta">`, colore `currentColor`). Poi `npm run brand` pe
 Le classi `sf-contorno`, `sf-costole` (con `pathLength="1"`), `sf-facce`, `sf-nodo` animano la hero: se mancano il
 logo si vede comunque, solo senza animazione di disegno.
 
-### Testi delle discipline
-`src/data/discipline.ts`. Le pagine `/discipline/<slug>/` sono generate da lì. Non cambiare gli `slug`
-(sono usati da orari e modulo).
+### Discipline e corsi
+`src/data/discipline.ts`. Due discipline (`boxe`, `muay-thai`), ciascuna con i corsi `principianti` e `avanzati`
+(campo `corsi`: per chi è e cosa si fa). Le pagine `/discipline/<slug>/`, le card in home, la legenda degli orari e le
+4 opzioni "Corso di interesse" del modulo sono generate da lì. Non cambiare gli `slug` (sono usati da orari e modulo).
+Per aggiungere una disciplina: nuova voce in `DISCIPLINE`, foto in `src/assets/foto/`, colore in `src/pages/orari.astro`
+(`.lezione--<slug>`) e lo slug nel tipo `SlugDisciplina`.
 
 ## Design token e regole di stile
 
@@ -166,7 +169,8 @@ Il rosso **non** va usato per testo piccolo su blu notte.
 `src/components/ModuloIscrizione.astro` + `src/lib/whatsapp.ts`. Nessun backend: alla conferma valida i campi
 (messaggi in italiano, riepilogo errori focalizzato, `aria-invalid`), compone il messaggio e apre
 `https://wa.me/<numero>?text=<messaggio>`: sullo smartphone nella stessa scheda (app), sul computer in una nuova scheda
-(WhatsApp Web). Mostra anche un link di riserva. `?disciplina=<slug>` nell'URL preseleziona la disciplina.
+(WhatsApp Web). Mostra anche un link di riserva. `?corso=<disciplina>-<categoria>` nell'URL (es. `?corso=boxe-avanzati`)
+preseleziona il corso.
 Per cambiare il testo del messaggio: `messaggioIscrizione()` in `src/lib/whatsapp.ts`.
 
 ## Verifica prima di pubblicare

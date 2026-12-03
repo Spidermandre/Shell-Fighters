@@ -3,7 +3,7 @@
 titolo: "Si riparte: la nuova stagione è iniziata"
 data: 2026-09-15
 tipo: news
-descrizione: "Nuovi orari, nuovi sacchi e la stessa voglia. La stagione sportiva riparte con quattro discipline e un gruppo sempre più grande."
+descrizione: "Nuovi orari, nuovi sacchi e la stessa voglia. La stagione riparte con Boxe e Muay Thai, corsi per principianti e avanzati e un gruppo sempre più grande."
 immagine: ../../assets/foto/evento-gala.jpg
 alt: "Immagine segnaposto per la nuova stagione"
 segnaposto: true
@@ -15,7 +15,7 @@ Dopo l'estate del Palio si torna in palestra. La nuova stagione porta **orari ri
 
 ## Le novità
 
-- Orari aggiornati per tutte e quattro le discipline (li trovi nella pagina **Orari**)
+- Orari aggiornati per i corsi di Boxe e Muay Thai, principianti e avanzati (li trovi nella pagina **Orari**)
 - Nuovi sacchi e colpitori
 - Più spazio alla preparazione atletica
 

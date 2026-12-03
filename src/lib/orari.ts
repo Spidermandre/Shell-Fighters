@@ -1,10 +1,11 @@
 import orari from '../data/orari.json';
+import type { SlugCategoria, SlugDisciplina } from '../data/discipline';
 
 export interface Lezione {
   inizio: string;
   fine: string;
-  disciplina: string;
-  livello: string;
+  disciplina: SlugDisciplina;
+  categoria: SlugCategoria;
 }
 export interface Giorno {
   giorno: string;

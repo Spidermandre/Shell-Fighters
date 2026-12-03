@@ -13,13 +13,13 @@ segnaposto: true
 
 > **Contenuto di esempio.** Questo articolo è un segnaposto: sostituiscilo con un evento vero.
 
-Il tappeto è pronto e gli istruttori pure. Per una sera la palestra apre le porte ai **contradaioli del Nicchio** che vogliono capire cosa sono MMA, Kickboxing, Muay Thai e Boxe, prima di scegliere da dove partire.
+Il tappeto è pronto e gli istruttori pure. Per una sera la palestra apre le porte ai **contradaioli del Nicchio** che vogliono capire cosa sono la Boxe e la Muay Thai, prima di scegliere da dove partire.
 
 ## Cosa succede
 
-- Presentazione dell'associazione e delle quattro discipline
+- Presentazione dell'associazione, delle due discipline e dei corsi per principianti e avanzati
 - Dimostrazioni tecniche degli istruttori e degli agonisti
-- Domande e risposte su orari, livelli e attrezzatura
+- Domande e risposte su orari, corsi e attrezzatura
 
 ## Come partecipare
 
